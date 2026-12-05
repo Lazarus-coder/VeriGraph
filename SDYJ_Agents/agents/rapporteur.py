@@ -37,15 +37,27 @@ class Rapporteur:
     - Ensure report coherence and readability
     """
 
-    def __init__(self, llm: BaseLLM):
+    def __init__(
+        self,
+        llm: BaseLLM,
+        enable_citation_validation: bool = True,
+        enable_heuristic_backfill: bool = True,
+        report_language: str = "zh",
+    ):
         """
         Initialize the Rapporteur.
 
         Args:
             llm: Language model instance for report generation
+            enable_citation_validation: Strip fabricated [E#] ids before report delivery
+            enable_heuristic_backfill: Backfill uncited key-finding bullets via keyword overlap
+            report_language: Report section heading language ("zh" or "en")
         """
         self.llm = llm
         self.prompt_loader = PromptLoader()
+        self.enable_citation_validation = enable_citation_validation
+        self.enable_heuristic_backfill = enable_heuristic_backfill
+        self.report_language = report_language
 
     def _safe_section(self, state: ResearchState, section: str, generator, fallback=None):
         """Run one report-section generator, degrading instead of aborting.
@@ -107,8 +119,20 @@ class Rapporteur:
         )
 
         # The LLM is instructed to cite inline; the keyword-overlap heuristic
-        # only backfills key points the model left uncited.
-        citation_stats = self._apply_bullet_citations(organized_info, evidence_items)
+        # only backfills key points the model left uncited (when enabled).
+        if self.enable_heuristic_backfill:
+            citation_stats = self._apply_bullet_citations(organized_info, evidence_items)
+        else:
+            llm_cited = sum(
+                1
+                for theme in organized_info.get('themes', [])
+                for point in theme.get('key_points', [])
+                if re.search(r"\[E\d+\]", str(point))
+            )
+            citation_stats = {
+                "llm_cited_bullet_count": llm_cited,
+                "heuristic_citation_fallback_count": 0,
+            }
 
         # Markdown and HTML both embed analysis + conclusion; precompute them
         # under section guards so a single failed call degrades to a
@@ -182,8 +206,12 @@ class Rapporteur:
                 conclusion=conclusion,
             )
 
-        # Fabricated evidence ids must never reach the delivered report.
-        report, validity_stats = validate_citations(report, evidence_items)
+        # Fabricated evidence ids must never reach the delivered report (unless
+        # explicitly disabled for unguarded ablation baselines).
+        if self.enable_citation_validation:
+            report, validity_stats = validate_citations(report, evidence_items)
+        else:
+            _, validity_stats = validate_citations(report, evidence_items)
 
         degraded_events = state.get('degraded_events') or []
         metrics = calculate_evidence_metrics(results, evidence_items, report)
@@ -350,40 +378,50 @@ class Rapporteur:
         if conclusion is None:
             conclusion = self._generate_conclusion(query, summary)
 
+        is_en = self.report_language == "en"
+
         # Title
-        sections.append(f"# 研究报告：{query}\n")
+        sections.append(
+            f"# Research Report: {query}\n" if is_en else f"# 研究报告：{query}\n"
+        )
 
         # Metadata
-        sections.append(f"**生成时间：** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-        sections.append(f"**研究目标：** {plan.get('research_goal', query)}\n")
-        sections.append(f"**检索批次数量：** {len(results)}\n")
-        sections.append(f"**去重证据数量：** {len(evidence_items)}\n")
+        if is_en:
+            sections.append(f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            sections.append(f"**Research Goal:** {plan.get('research_goal', query)}\n")
+            sections.append(f"**Retrieval Batches:** {len(results)}\n")
+            sections.append(f"**Deduplicated Evidence Items:** {len(evidence_items)}\n")
+        else:
+            sections.append(f"**生成时间：** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            sections.append(f"**研究目标：** {plan.get('research_goal', query)}\n")
+            sections.append(f"**检索批次数量：** {len(results)}\n")
+            sections.append(f"**去重证据数量：** {len(evidence_items)}\n")
 
         # Executive Summary
-        sections.append("\n## 执行摘要\n")
+        sections.append("\n## Executive Summary\n" if is_en else "\n## 执行摘要\n")
         sections.append(summary)
 
         # Key Findings (organized by themes)
-        sections.append("\n## 核心发现\n")
+        sections.append("\n## Key Findings\n" if is_en else "\n## 核心发现\n")
         for theme in organized_info.get('themes', []):
             sections.append(f"\n### {theme['name']}\n")
             for point in theme.get('key_points', []):
                 sections.append(f"- {point}\n")
 
         # Synthesized Analysis (NEW: generate integrated analysis instead of simple listing)
-        sections.append("\n## 深度分析\n")
+        sections.append("\n## Synthesized Analysis\n" if is_en else "\n## 深度分析\n")
         sections.append(analysis)
 
         # Source overview
-        sections.append("\n## 来源概览\n")
+        sections.append("\n## Source Overview\n" if is_en else "\n## 来源概览\n")
         sections.append(self._format_source_overview(results, evidence_items))
 
         # References
-        sections.append("\n## 参考资料\n")
+        sections.append("\n## References\n" if is_en else "\n## 参考资料\n")
         sections.append(self._format_citations(results, evidence_items))
 
         # Conclusion
-        sections.append("\n## 结论\n")
+        sections.append("\n## Conclusion\n" if is_en else "\n## 结论\n")
         sections.append(conclusion)
 
         return '\n'.join(sections)
@@ -516,7 +554,10 @@ class Rapporteur:
                 f"| {source} | {item['searches']} | {item['items']} | {item['errors']} |"
             )
         lines.append("")
-        lines.append(f"去重后证据项：{len(evidence_items)}")
+        if self.report_language == "en":
+            lines.append(f"Deduplicated evidence items: {len(evidence_items)}")
+        else:
+            lines.append(f"去重后证据项：{len(evidence_items)}")
 
         return '\n'.join(lines)
 

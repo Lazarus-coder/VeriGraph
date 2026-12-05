@@ -10,9 +10,15 @@ Query: "{{ query }}"
 Research Plan Goal: {{ research_goal }}
 Completion Criteria: {{ completion_criteria }}
 
-Number of research results gathered: {{ results_count }}
-Current iteration: {{ current_iteration }}/{{ max_iterations }}
+Progress:
+- Retrieval batches gathered: {{ results_count }}
+- Deduplicated evidence items: {{ evidence_count | default(0) }}
+- Subtasks completed / pending: {{ completed_tasks | default(0) }} / {{ pending_tasks | default(0) }}
+- Current iteration: {{ current_iteration }}/{{ max_iterations }}
 
-Based on the above information, is the context sufficient to generate a comprehensive report?
+Gathered Evidence Summary:
+{{ evidence_summary | default("(none)") }}
+
+Based on the evidence above and the completion criteria, is the context sufficient to generate a comprehensive, evidence-grounded report?
 
 Respond with only "YES" or "NO".

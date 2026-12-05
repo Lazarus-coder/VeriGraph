@@ -10,6 +10,7 @@ from typing import Optional
 from ..workflow.state import ResearchState, PlanStructure, SubTask
 from ..llm.base import BaseLLM
 from ..prompts.loader import PromptLoader
+from ..utils.evidence import build_evidence_from_results, format_evidence_for_prompt
 from ..utils.tracing import record_degraded_event
 
 
@@ -203,6 +204,18 @@ class Planner:
         if not results:
             return False
 
+        # Build grounded evidence and task-progress summary so the LLM evaluates
+        # actual retrieved content rather than guessing from batch counts alone.
+        evidence_items = state.get('evidence_items') or build_evidence_from_results(results)
+        evidence_summary = format_evidence_for_prompt(
+            evidence_items,
+            limit=6,
+            char_budget=1800,
+        )
+        sub_tasks = (plan or {}).get('sub_tasks', [])
+        completed_tasks = sum(1 for t in sub_tasks if t.get('status') == 'completed')
+        pending_tasks = sum(1 for t in sub_tasks if t.get('status') == 'pending')
+
         # Use LLM to evaluate sufficiency
         prompt = self.prompt_loader.load(
             'planner_evaluate_context',
@@ -210,6 +223,10 @@ class Planner:
             research_goal=plan.get('research_goal', query),
             completion_criteria=plan.get('completion_criteria', 'N/A'),
             results_count=len(results),
+            evidence_count=len(evidence_items),
+            completed_tasks=completed_tasks,
+            pending_tasks=pending_tasks,
+            evidence_summary=evidence_summary or "(no deduplicated evidence items extracted yet)",
             current_iteration=iteration + 1,
             max_iterations=max_iterations
         )

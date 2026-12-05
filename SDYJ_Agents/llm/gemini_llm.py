@@ -25,6 +25,7 @@ class GeminiLLM(BaseLLM):
             **kwargs: Additional configuration
         """
         super().__init__(api_key, model, **kwargs)
+        self.last_usage = None
         self.client = genai.Client(api_key=api_key)
 
     def _build_config(self, params: dict) -> types.GenerateContentConfig | None:
@@ -62,6 +63,20 @@ class GeminiLLM(BaseLLM):
             request["config"] = config
 
         response = self.client.models.generate_content(**request)
+        usage = getattr(response, "usage_metadata", None)
+        if usage is not None:
+            prompt_tokens = getattr(usage, "prompt_token_count", 0) or 0
+            completion_tokens = getattr(usage, "candidates_token_count", 0) or 0
+            total_tokens = getattr(usage, "total_token_count", None)
+            if total_tokens is None:
+                total_tokens = prompt_tokens + completion_tokens
+            self.last_usage = {
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": completion_tokens,
+                "total_tokens": total_tokens,
+            }
+        else:
+            self.last_usage = None
         return response.text
 
     def stream_generate(self, prompt: str, **kwargs) -> Iterator[str]:

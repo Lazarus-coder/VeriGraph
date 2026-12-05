@@ -1,37 +1,47 @@
 """
 Research Workflow State Definition
 
-This module defines the state structure for the research workflow.
+This module defines the state schema passed through the LangGraph workflow.
+
+Note on LangGraph channel semantics:
+The workflow graph (`workflow/graph.py`) compiles `StateGraph(dict)` as a
+single last-value state channel where every node mutates and returns the full
+state dictionary (and `update_state` writes full snapshots on HITL resume).
+Fields therefore use plain container types (`List[dict]`) rather than
+`Annotated[..., operator.add]` reducers, which would otherwise be dead
+annotations or double-append lists if activated without incremental node
+returns.
 """
 
-import operator
-from typing import Annotated, List, Optional, TypedDict
+from typing import List, Optional, TypedDict
 
 
-# Define state with Annotated fields for LangGraph
-class ResearchState(TypedDict):
+class ResearchState(TypedDict, total=False):
     """
-    Research workflow state for LangGraph.
+    Research workflow state schema for LangGraph.
 
-    This state is passed between all nodes in the workflow.
+    This dictionary schema is passed between all nodes in the workflow.
     """
     query: str
+    query_type: str  # "RESEARCH", "GREETING", or "INAPPROPRIATE"
     research_plan: Optional[dict]
     plan_approved: bool
-    research_results: Annotated[list, operator.add]  # Accumulates results
-    evidence_items: Annotated[list, operator.add]  # Deduplicated source evidence
+    auto_approve_plan: bool
+    research_results: List[dict]
+    evidence_items: List[dict]  # Deduplicated source evidence (E1, E2, ...)
     current_task: Optional[dict]
     iteration_count: int
     max_iterations: int
     estimated_iterations: int
     final_report: Optional[str]
+    simple_response: Optional[str]
     report_metrics: Optional[dict]
     degraded_events: List[dict]  # Graceful-degradation records (skipped tasks, placeholder sections)
     trace: Optional[dict]
     current_step: str
     needs_more_research: bool
     user_feedback: Optional[str]
-    output_format: str  # "markdown" or "html"
+    output_format: str  # "markdown", "html", or "json"
 
 
 class PlanStructure(TypedDict):

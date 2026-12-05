@@ -32,7 +32,8 @@ class Researcher:
         llm: BaseLLM,
         tavily_api_key: Optional[str] = None,
         mcp_server_url: Optional[str] = None,
-        mcp_api_key: Optional[str] = None
+        mcp_api_key: Optional[str] = None,
+        enable_deduplication: bool = True,
     ):
         """
         Initialize the Researcher.
@@ -42,11 +43,13 @@ class Researcher:
             tavily_api_key: Tavily API key (optional)
             mcp_server_url: MCP server URL (optional)
             mcp_api_key: MCP API key (optional)
+            enable_deduplication: Deduplicate retrieved evidence by normalized URL/title
         """
         self.llm = llm
         self.tavily = TavilySearch(tavily_api_key) if tavily_api_key else None
         self.arxiv = ArxivSearch()
         self.mcp = MCPClient(mcp_server_url, mcp_api_key) if mcp_server_url else None
+        self.enable_deduplication = enable_deduplication
 
     def execute_task(self, state: ResearchState, task: SubTask) -> ResearchState:
         """
@@ -97,12 +100,18 @@ class Researcher:
             state['research_results'] = []
 
         state['research_results'].extend(results)
-        evidence_items = state.get('evidence_items') or []
+        evidence_items = list(state.get('evidence_items') or [])
         for result in results:
-            evidence_items = merge_evidence_items(
-                evidence_items,
-                normalize_search_batch(result),
-            )
+            normalized = normalize_search_batch(result)
+            if self.enable_deduplication:
+                evidence_items = merge_evidence_items(evidence_items, normalized)
+            else:
+                next_num = len(evidence_items) + 1
+                for item in normalized:
+                    copied = dict(item)
+                    copied["evidence_id"] = copied.get("evidence_id") or f"E{next_num}"
+                    next_num += 1
+                    evidence_items.append(copied)
         state['evidence_items'] = evidence_items
 
         # Mark task as completed

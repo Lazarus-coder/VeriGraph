@@ -623,11 +623,34 @@ def iter_timeline_events(trace: Dict[str, Any]) -> list[Dict[str, Any]]:
     return synthesized
 
 
+def summarize_trace_tokens(trace: Dict[str, Any] | None) -> Optional[int]:
+    """Return total provider-reported tokens across llm_calls, or None if unavailable."""
+    if not trace:
+        return None
+    total = 0
+    found = False
+    for call in trace.get("llm_calls", []):
+        usage = call.get("usage")
+        if not isinstance(usage, dict):
+            continue
+        tokens = usage.get("total_tokens")
+        if tokens is None:
+            prompt_t = usage.get("prompt_tokens") or usage.get("input_tokens")
+            comp_t = usage.get("completion_tokens") or usage.get("output_tokens")
+            if isinstance(prompt_t, (int, float)) or isinstance(comp_t, (int, float)):
+                tokens = int(prompt_t or 0) + int(comp_t or 0)
+        if isinstance(tokens, (int, float)):
+            total += int(tokens)
+            found = True
+    return total if found else None
+
+
 def summarize_trace(trace: Dict[str, Any]) -> Dict[str, Any]:
     """Build a compact trace summary for CLI diff and benchmark reports."""
     node_latency = sum(item.get("latency_ms") or 0 for item in trace.get("nodes", []))
     llm_latency = sum(item.get("latency_ms") or 0 for item in trace.get("llm_calls", []))
     tool_latency = sum(item.get("latency_ms") or 0 for item in trace.get("tool_calls", []))
+    total_tokens = summarize_trace_tokens(trace)
     metrics = trace.get("metrics") or {}
     return {
         "run_id": trace.get("run_id"),
@@ -643,6 +666,7 @@ def summarize_trace(trace: Dict[str, Any]) -> Dict[str, Any]:
         "node_latency_ms": node_latency,
         "llm_latency_ms": llm_latency,
         "tool_latency_ms": tool_latency,
+        "total_tokens": total_tokens,
         "evidence_count": metrics.get("evidence_count") or (trace.get("report") or {}).get("evidence_count"),
         "citation_count": metrics.get("citation_count") or (trace.get("report") or {}).get("citation_count"),
         "overall_score": metrics.get("overall_score"),

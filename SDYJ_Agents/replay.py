@@ -13,7 +13,7 @@ from .agents.planner import Planner
 from .agents.rapporteur import Rapporteur
 from .agents.researcher import Researcher
 from .evaluation.metrics import evaluate_state
-from .evaluation.scenarios import get_scenario
+from .evaluation.scenarios import get_scenario, list_scenarios
 from .llm.base import BaseLLM
 from .utils.tracing import (
     InstrumentedLLM,
@@ -177,7 +177,10 @@ def run_deterministic_replay(
     researcher.tavily = ReplaySearchTool("tavily", tool_calls)
     researcher.arxiv = ReplaySearchTool("arxiv", tool_calls)
     researcher.mcp = ReplaySearchTool("mcp", tool_calls)
-    rapporteur = Rapporteur(llm)
+    report_language = (source_trace.get("config") or {}).get("report_language")
+    if not report_language and source_trace.get("mode") == "demo":
+        report_language = "en"
+    rapporteur = Rapporteur(llm, report_language=report_language or "zh")
     workflow = ResearchWorkflow(coordinator, planner, researcher, rapporteur)
 
     final_state: Dict[str, Any] = {}
@@ -194,7 +197,8 @@ def run_deterministic_replay(
 
     replay_trace = merge_trace_state(replay_trace, final_state.get("trace"))
     replay_trace.setdefault("metrics", {})["replay_source_run_id"] = source_trace.get("run_id")
-    if source_trace.get("scenario_id"):
+    known_scenario_ids = {item["id"] for item in list_scenarios()}
+    if source_trace.get("scenario_id") in known_scenario_ids:
         try:
             scenario = get_scenario(source_trace["scenario_id"])
             replay_metrics = evaluate_state(final_state, scenario, trace=replay_trace)

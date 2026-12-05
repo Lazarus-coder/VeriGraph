@@ -24,6 +24,7 @@ class ClaudeLLM(BaseLLM):
             **kwargs: Additional configuration
         """
         super().__init__(api_key, model, **kwargs)
+        self.last_usage = None
         self.client = Anthropic(api_key=api_key)
 
     def generate(self, prompt: str, **kwargs) -> str:
@@ -49,6 +50,17 @@ class ClaudeLLM(BaseLLM):
             messages=[{"role": "user", "content": prompt}],
             **params
         )
+        usage = getattr(response, "usage", None)
+        if usage is not None:
+            prompt_tokens = getattr(usage, "input_tokens", 0) or 0
+            completion_tokens = getattr(usage, "output_tokens", 0) or 0
+            self.last_usage = {
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": completion_tokens,
+                "total_tokens": prompt_tokens + completion_tokens,
+            }
+        else:
+            self.last_usage = None
         return response.content[0].text
 
     def stream_generate(self, prompt: str, **kwargs) -> Iterator[str]:
