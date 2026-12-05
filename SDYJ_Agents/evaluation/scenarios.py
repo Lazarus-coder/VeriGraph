@@ -378,6 +378,176 @@ HARD_SCENARIOS: List[Scenario] = [
             ]
         },
     },
+    {
+        "id": "multi_agent_architecture_tradeoffs",
+        "title": "Multi-agent framework architecture trade-offs",
+        "report_language": "en",
+        "query": (
+            "Compare LangGraph, AutoGen, and CrewAI for production multi-agent research "
+            "systems with durable checkpoints, HITL approval gates, citation grounding, "
+            "and reproducible evaluation suites."
+        ),
+        "required_terms": [
+            "langgraph",
+            "checkpoint",
+            "human",
+            "citation",
+            "trace",
+            "replay",
+            "evidence",
+            "cost",
+        ],
+        "expected_sections": [
+            "Executive Summary",
+            "Key Findings",
+            "Synthesized Analysis",
+            "Source Overview",
+            "References",
+            "Conclusion",
+        ],
+        "thresholds": DEFAULT_THRESHOLDS,
+        "expected_trace": DEFAULT_EXPECTED_TRACE,
+        "canned_results": {
+            "tavily": [
+                {
+                    "title": "LangGraph Overview: Stateful Graphs, Checkpoints, and Interrupts",
+                    "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+                    "snippet": (
+                        "LangGraph provides explicit graph state transitions, persistent "
+                        "checkpoints, and human-in-the-loop interrupts for controllable agents."
+                    ),
+                    "relevance_score": 0.96,
+                    "metadata": {"published_date": "2026-04-12"},
+                },
+                {
+                    "title": "LangGraph Overview Duplicate Mirror",
+                    "url": "https://docs.langchain.com/oss/python/langgraph/overview#interrupts",
+                    "snippet": "Fragment duplicate used to test normalized URL deduplication.",
+                    "relevance_score": 0.50,
+                    "metadata": {"published_date": "2026-04-12"},
+                },
+                {
+                    "title": "OpenAI Agents SDK Tracing & Evaluation Spans",
+                    "url": "https://openai.github.io/openai-agents-python/tracing/",
+                    "snippet": (
+                        "Structured run traces capture model latency, tool calls, and cost "
+                        "signals so teams can replay regressions deterministically."
+                    ),
+                    "relevance_score": 0.90,
+                    "metadata": {"published_date": "2026-03-18"},
+                },
+            ],
+            "arxiv": [
+                {
+                    "title": "Human Approval Gates for Cost-Bounded Multi-Agent Planning",
+                    "url": "https://arxiv.org/abs/2502.04192",
+                    "snippet": (
+                        "Approval checkpoints prior to broad retrieval reduce wasted tool "
+                        "invocations and improve task completion reliability."
+                    ),
+                    "relevance_score": 0.91,
+                    "metadata": {"published": "2026-02-09T00:00:00"},
+                },
+                {
+                    "title": "Evaluating Citation Grounding in Research Agents",
+                    "url": "https://arxiv.org/abs/2406.11289",
+                    "snippet": (
+                        "Explicit evidence IDs paired with post-generation validation reduce "
+                        "unsupported claims across multi-source synthesis."
+                    ),
+                    "relevance_score": 0.89,
+                    "metadata": {"published": "2025-11-14T00:00:00"},
+                },
+            ],
+        },
+    },
+    {
+        "id": "citation_hallucination_stress",
+        "title": "Citation hallucination and duplicate-source stress test",
+        "report_language": "en",
+        "inject_fabricated_citations": True,
+        "query": (
+            "Stress-test citation integrity for a multi-source research agent when duplicate "
+            "URLs, noisy mirrors, and fabricated citation IDs appear during report synthesis."
+        ),
+        "required_terms": [
+            "citation",
+            "validation",
+            "duplicate",
+            "evidence",
+            "hallucination",
+            "trace",
+            "grounding",
+            "audit",
+        ],
+        "expected_sections": [
+            "Executive Summary",
+            "Key Findings",
+            "Synthesized Analysis",
+            "Source Overview",
+            "References",
+            "Conclusion",
+        ],
+        "thresholds": {
+            **DEFAULT_THRESHOLDS,
+            "citation_validity_rate": 1.0,
+        },
+        "expected_trace": DEFAULT_EXPECTED_TRACE,
+        "canned_results": {
+            "tavily": [
+                {
+                    "title": "Citation Grounding and Hallucination Audits in RAG Pipelines",
+                    "url": "https://example.org/citation-grounding-audit",
+                    "snippet": (
+                        "Deterministic post-generation citation validation strips fabricated "
+                        "citation IDs before delivery and meters generation-time validity."
+                    ),
+                    "relevance_score": 0.95,
+                    "metadata": {"published_date": "2026-04-08"},
+                },
+                {
+                    "title": "Citation Grounding Mirror #1 (Duplicate URL)",
+                    "url": "https://example.org/citation-grounding-audit#section-2",
+                    "snippet": "Duplicate fragment mirror testing URL canonicalization.",
+                    "relevance_score": 0.62,
+                    "metadata": {"published_date": "2026-04-08"},
+                },
+                {
+                    "title": "Evidence Deduplication for Multi-Source Retrieval",
+                    "url": "https://example.org/evidence-dedup-patterns",
+                    "snippet": (
+                        "Canonical URL deduplication prevents mirror pages from diluting "
+                        "evidence budgets and skewing citation coverage."
+                    ),
+                    "relevance_score": 0.89,
+                    "metadata": {"published_date": "2026-03-22"},
+                },
+            ],
+            "arxiv": [
+                {
+                    "title": "Detecting Fabricated Citations in LLM-Generated Literature Reviews",
+                    "url": "https://arxiv.org/abs/2504.01881",
+                    "snippet": (
+                        "Even strong models emit out-of-range citation IDs under long context; "
+                        "automated ID verification plus claim auditing catches both syntax and "
+                        "semantic hallucination."
+                    ),
+                    "relevance_score": 0.93,
+                    "metadata": {"published": "2026-01-19T00:00:00"},
+                },
+                {
+                    "title": "Traceable Evidence Graphs for Reliable Synthesis",
+                    "url": "https://arxiv.org/abs/2506.09102",
+                    "snippet": (
+                        "Linking report claims to stable evidence records improves auditability "
+                        "and enables deterministic regression gates in CI."
+                    ),
+                    "relevance_score": 0.87,
+                    "metadata": {"published": "2026-03-04T00:00:00"},
+                },
+            ],
+        },
+    },
 ]
 
 

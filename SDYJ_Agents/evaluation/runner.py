@@ -166,6 +166,229 @@ def _build_canned_responses() -> Dict[str, str]:
     }
 
 
+def _build_scenario_responses(scenario: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
+    """Return scenario-aware canned responses keyed by ``[PROMPT_ID: ...]``.
+
+    Falls back to the default response map when no scenario is provided so
+    ``FakeEvalLLM()`` keeps its exact marker contract.
+    """
+    base = _build_canned_responses()
+    if not scenario:
+        return base
+
+    scenario_id = scenario.get("id")
+    if scenario_id == "mcp_rag_ops_hard":
+        plan_json = json.dumps(
+            {
+                "research_goal": "Design pre-launch evaluation gates for an MCP + RAG support agent",
+                "sub_tasks": [
+                    {
+                        "task_id": 1,
+                        "description": "Audit MCP tool boundaries, RAG retrieval freshness, and privacy/refusal tests",
+                        "search_queries": ["mcp rag privacy refusal acceptance trace"],
+                        "sources": ["tavily", "arxiv"],
+                        "priority": 1,
+                    },
+                    {
+                        "task_id": 2,
+                        "description": "Define latency SLO, cost budget, and trace schema acceptance thresholds",
+                        "search_queries": ["customer support agent slo cost budget trace acceptance"],
+                        "sources": ["tavily", "arxiv"],
+                        "priority": 2,
+                    },
+                ],
+                "completion_criteria": (
+                    "Cover mcp, rag, privacy, refusal, slo, cost, trace, and acceptance gates."
+                ),
+                "estimated_iterations": 2,
+            }
+        )
+        themes_json = json.dumps(
+            {
+                "themes": [
+                    {
+                        "name": "MCP 工具边界与隐私拒答",
+                        "key_points": [
+                            "MCP 协议规范工具输入输出与错误边界，RAG 客服场景必须覆盖 privacy 与 refusal 正确性测试。[E1][E2]",
+                            "监管行业助手需联合评估检索新鲜度、隐私泄露防护与拒答行为。[E3]",
+                        ],
+                    },
+                    {
+                        "name": "SLO、成本预算与 Trace 验收门槛",
+                        "key_points": [
+                            "上线前 acceptance 门禁需绑定 latency SLO、cost budget 与 trace schema 完整性。[E2]",
+                            "每个 CRM、工单与知识库调用都应记录至 trace 以便回放与审计。[E1][E3]",
+                        ],
+                    },
+                ]
+            },
+            ensure_ascii=False,
+        )
+        base.update(
+            {
+                "[PROMPT_ID: planner_create_plan]": plan_json,
+                "[PROMPT_ID: planner_modify_plan]": plan_json,
+                "[PROMPT_ID: rapporteur_summarize]": (
+                    "面向客服知识库的 MCP+RAG Agent 上线前评测需覆盖 mcp 工具边界、rag 忠实度、"
+                    "privacy 泄露检测、refusal 拒答正确性、latency SLO 与 cost 预算 [E1][E2]。"
+                    "所有工具与检索步骤通过统一 trace schema 留痕并执行 acceptance 门槛检查 [E3]。"
+                ),
+                "[PROMPT_ID: rapporteur_organize_info]": themes_json,
+                "[PROMPT_ID: rapporteur_synthesized_analysis]": (
+                    "### MCP+RAG 评测矩阵\n"
+                    "结合 MCP 架构边界与受监管领域的 RAG 评测实践，应将 privacy、refusal、SLO 与 cost "
+                    "纳入同一验收门禁（acceptance gate） [E1][E2][E3]。"
+                ),
+            }
+        )
+        return base
+
+    if scenario_id == "multi_agent_architecture_tradeoffs":
+        plan_json = json.dumps(
+            {
+                "research_goal": "Compare LangGraph, AutoGen, and CrewAI for production research workflows",
+                "sub_tasks": [
+                    {
+                        "task_id": 1,
+                        "description": "Evaluate LangGraph stateful checkpoints, HITL gates, and cost control",
+                        "search_queries": ["LangGraph checkpoint human approval cost control"],
+                        "sources": ["tavily", "arxiv"],
+                        "priority": 1,
+                    },
+                    {
+                        "task_id": 2,
+                        "description": "Audit citation grounding, evidence tracing, and deterministic replay",
+                        "search_queries": ["citation grounding trace replay multi-agent eval"],
+                        "sources": ["tavily", "arxiv"],
+                        "priority": 2,
+                    },
+                ],
+                "completion_criteria": (
+                    "Cover langgraph, checkpoint, human review, citation, trace, replay, evidence, and cost."
+                ),
+                "estimated_iterations": 2,
+            }
+        )
+        themes_json = json.dumps(
+            {
+                "themes": [
+                    {
+                        "name": "State Control & Human-in-the-Loop Checkpoints",
+                        "key_points": [
+                            "LangGraph uses explicit state transitions, durable checkpoints, and human interrupts to bound agent behavior [E1].",
+                            "Pre-retrieval human approval gates cut wasted tool cost and catch plan drift early [E3].",
+                        ],
+                    },
+                    {
+                        "name": "Traceability, Replay, and Citation Grounding",
+                        "key_points": [
+                            "Structured traces capture latency, tool calls, and cost signals for deterministic offline replay [E2].",
+                            "Stable evidence IDs with post-generation citation validation prevent unsupported claims [E4].",
+                        ],
+                    },
+                ]
+            }
+        )
+        base.update(
+            {
+                "[PROMPT_ID: planner_create_plan]": plan_json,
+                "[PROMPT_ID: planner_modify_plan]": plan_json,
+                "[PROMPT_ID: rapporteur_summarize]": (
+                    "LangGraph differentiates itself from conversational multi-agent loops through "
+                    "explicit checkpoint persistence, pre-execution human approval gates, and bounded "
+                    "cost control [E1][E3]. Combining structured trace spans with evidence-grounded "
+                    "citation validation enables deterministic replay in CI [E2][E4]."
+                ),
+                "[PROMPT_ID: rapporteur_organize_info]": themes_json,
+                "[PROMPT_ID: rapporteur_synthesized_analysis]": (
+                    "### Orchestration & Checkpointing\n"
+                    "LangGraph checkpoints and human review gates prevent runaway loops and lower cost [E1][E3].\n\n"
+                    "### Observability & Grounding\n"
+                    "Deterministic replay over recorded traces plus evidence citation checks anchor regressions [E2][E4]."
+                ),
+                "[PROMPT_ID: rapporteur_conclusion]": (
+                    "Production research agents benefit most from explicit state machines, durable "
+                    "checkpoints, grounded evidence IDs, and deterministic replayable benchmarks."
+                ),
+            }
+        )
+        return base
+
+    if scenario_id == "citation_hallucination_stress":
+        plan_json = json.dumps(
+            {
+                "research_goal": "Stress-test citation validation, duplicate URL handling, and hallucination auditing",
+                "sub_tasks": [
+                    {
+                        "task_id": 1,
+                        "description": "Audit citation validation and hallucination stripping under noisy sources",
+                        "search_queries": ["citation validation hallucination audit grounding"],
+                        "sources": ["tavily", "arxiv"],
+                        "priority": 1,
+                    },
+                    {
+                        "task_id": 2,
+                        "description": "Verify duplicate URL canonicalization and traceable evidence graphs",
+                        "search_queries": ["duplicate evidence dedup traceable synthesis"],
+                        "sources": ["tavily", "arxiv"],
+                        "priority": 2,
+                    },
+                ],
+                "completion_criteria": (
+                    "Cover citation, validation, duplicate URLs, evidence grounding, hallucination, trace, and audit."
+                ),
+                "estimated_iterations": 2,
+            }
+        )
+        fabricated_tag = " [E99][E42]" if scenario.get("inject_fabricated_citations") else ""
+        themes_json = json.dumps(
+            {
+                "themes": [
+                    {
+                        "name": "Citation Validation & Hallucination Control",
+                        "key_points": [
+                            f"Deterministic post-generation validation strips fabricated citation IDs before delivery [E1]{fabricated_tag}.",
+                            "Automated ID verification paired with claim auditing detects both syntax and semantic hallucination [E3].",
+                        ],
+                    },
+                    {
+                        "name": "Duplicate Canonicalization & Trace Auditability",
+                        "key_points": [
+                            "Canonical URL deduplication stops mirror pages from inflating evidence counts or skewing coverage [E2].",
+                            "Linking claims to stable evidence records in traces supports reproducible CI audit gates [E4].",
+                        ],
+                    },
+                ]
+            }
+        )
+        base.update(
+            {
+                "[PROMPT_ID: planner_create_plan]": plan_json,
+                "[PROMPT_ID: planner_modify_plan]": plan_json,
+                "[PROMPT_ID: rapporteur_summarize]": (
+                    f"Multi-source research pipelines require URL duplicate canonicalization, "
+                    f"evidence grounding, and post-generation citation validation to prevent "
+                    f"hallucination [E1][E2]{fabricated_tag}. Recording evidence provenance in traces "
+                    f"makes every citation audit reproducible [E3][E4]."
+                ),
+                "[PROMPT_ID: rapporteur_organize_info]": themes_json,
+                "[PROMPT_ID: rapporteur_synthesized_analysis]": (
+                    "### Hallucination & Duplicate Stress Analysis\n"
+                    f"Mirror URLs create duplicate evidence unless normalized early [E2]. "
+                    f"Post-generation validation catches fabricated IDs{fabricated_tag} and preserves "
+                    f"strict grounding across trace-backed audits [E1][E3][E4]."
+                ),
+                "[PROMPT_ID: rapporteur_conclusion]": (
+                    "Combining URL deduplication with deterministic citation validation eliminates "
+                    "fabricated reference IDs while preserving full trace auditability."
+                ),
+            }
+        )
+        return base
+
+    return base
+
+
 class FakeEvalLLM(BaseLLM):
     """Deterministic LLM used for offline eval smoke tests.
 
@@ -173,10 +396,28 @@ class FakeEvalLLM(BaseLLM):
     exercise the retry and graceful-degradation paths inside benchmarks.
     """
 
-    def __init__(self, failures: Optional[List[Dict[str, Any]]] = None):
+    def __init__(
+        self,
+        failures: Optional[List[Dict[str, Any]]] = None,
+        scenario: Optional[Dict[str, Any]] = None,
+        inject_fabricated_citations: bool = False,
+    ):
         super().__init__(api_key="fake", model="fake-eval-llm")
         self.last_usage = None
-        self.responses = _build_canned_responses()
+        effective_scenario = dict(scenario) if scenario else None
+        if effective_scenario is not None and inject_fabricated_citations:
+            effective_scenario["inject_fabricated_citations"] = True
+        self.responses = _build_scenario_responses(effective_scenario)
+        if inject_fabricated_citations and (
+            effective_scenario is None
+            or effective_scenario.get("id") != "citation_hallucination_stress"
+        ):
+            self.responses["[PROMPT_ID: rapporteur_summarize]"] = (
+                self.responses["[PROMPT_ID: rapporteur_summarize]"] + " [E99]"
+            )
+            self.responses["[PROMPT_ID: rapporteur_synthesized_analysis]"] = (
+                self.responses["[PROMPT_ID: rapporteur_synthesized_analysis]"] + " [E42]"
+            )
         self.failures = [
             {
                 "marker": spec["marker"],
@@ -228,7 +469,11 @@ def _create_llm(
         # still exercising the production retry path.
         offline_policy = RetryPolicy(max_retries=2, base_delay=0.0)
         failures = (scenario or {}).get("llm_failures")
-        return InstrumentedLLM(FakeEvalLLM(failures=failures), trace, retry_policy=offline_policy)
+        return InstrumentedLLM(
+            FakeEvalLLM(failures=failures, scenario=scenario),
+            trace,
+            retry_policy=offline_policy,
+        )
 
     env_cfg = load_config_from_env()
     provider = provider or env_cfg.llm.provider
@@ -285,7 +530,10 @@ def _run_one_scenario(
             mcp_api_key=env_cfg.search.mcp_api_key,
         )
 
-    rapporteur = Rapporteur(llm)
+    rapporteur = Rapporteur(
+        llm,
+        report_language=scenario.get("report_language", "zh"),
+    )
     workflow = ResearchWorkflow(coordinator, planner, researcher, rapporteur)
 
     final_state: Dict[str, Any] = {}

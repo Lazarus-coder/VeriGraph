@@ -30,8 +30,17 @@ jobs:
       - name: Lint
         run: ruff check SDYJ_Agents tests
 
-      - name: Test
-        env:
-          DEEPSEEK_API_KEY: dummy
-          LLM_PROVIDER: deepseek
+      - name: Unit Tests (offline)
         run: pytest
+
+      - name: Zero-Key Demo Smoke (with simulated HITL revision)
+        run: python main.py demo --simulate-revision --output-dir /tmp/verigraph-ci-demo
+
+      - name: Deterministic Trace Replay Check
+        run: python main.py replay examples/sample_trace.json --output-dir /tmp/verigraph-ci-replay
+
+      - name: Offline Benchmark Gate & Determinism
+        run: python main.py benchmark run --fail-under 0.75 --determinism-repeats 2 --output-dir /tmp/verigraph-ci-bench
+
+      - name: Offline Guardrail Ablation Smoke
+        run: python main.py benchmark ablation --max-scenarios 2 --output-dir /tmp/verigraph-ci-ablation

@@ -26,7 +26,8 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from ..evaluation import run_evaluation
+from ..demo import run_zero_key_demo
+from ..evaluation import run_ablation_benchmark, run_evaluation
 from ..evaluation.scenarios import list_scenarios
 from ..utils.config import load_config_from_env
 from ..utils.llm_retry import RetryPolicy
@@ -298,8 +299,12 @@ def summarize_report_for_cli(report: str, output_format: str, limit: int = 5) ->
         text = re.sub(r"<[^>]+>", " ", text)
         candidates.extend(line for line in text.splitlines() if line.strip())
     else:
-        executive = extract_markdown_section(report, "执行摘要")
-        findings = extract_markdown_section(report, "核心发现")
+        executive = extract_markdown_section(report, "执行摘要") or extract_markdown_section(
+            report, "Executive Summary"
+        )
+        findings = extract_markdown_section(report, "核心发现") or extract_markdown_section(
+            report, "Key Findings"
+        )
         if executive:
             candidates.extend(line for line in executive.splitlines() if line.strip())
         if findings:
@@ -1195,7 +1200,7 @@ def replay_run(run_id: str, output_dir: str = "./outputs") -> int:
             f"[bold cyan]Replay completed[/bold cyan]\n"
             f"source={result['source_run_id']}\n"
             f"replay={result['replay_run_id']}",
-            title="SDYJ Replay",
+            title="VeriGraph Replay",
             border_style="cyan",
         ))
         console.print(f"[green][OK] replay trace: {result['trace_path']}[/green]")
@@ -1348,6 +1353,105 @@ def _parse_threshold_overrides(values: list[str] | None) -> Dict[str, float]:
     return overrides
 
 
+def execute_demo(args: argparse.Namespace) -> int:
+    """Run the Zero-Key interactive demo without requiring any API keys."""
+    try:
+        run_zero_key_demo(
+            auto_approve=args.auto_approve,
+            simulate_revision=args.simulate_revision,
+            output_format=args.output_format,
+            output_dir=args.output_dir,
+            max_iterations=args.max_iterations,
+            console=console,
+        )
+        return 0
+    except KeyboardInterrupt:
+        console.print("[yellow]Demo cancelled by user.[/yellow]")
+        return 0
+    except Exception as e:
+        error_console.print(f"[red][ERR] Demo failed: {e}[/red]")
+        return 1
+
+
+def execute_ablation(args: argparse.Namespace) -> int:
+    """Run the multi-variant ablation benchmark and print a comparison table."""
+    try:
+        report = run_ablation_benchmark(
+            live=args.live,
+            provider=args.provider,
+            model=args.model,
+            scenario_ids=args.scenario,
+            max_scenarios=args.max_scenarios,
+            live_search=args.live_search,
+            max_iterations=args.max_iterations,
+            output_dir=args.output_dir,
+            save_dir=args.save_dir,
+        )
+        console.print(
+            Panel(
+                Group(
+                    Text(report["title"], style="bold cyan"),
+                    Text(
+                        f"Benchmark kind: {report['benchmark_kind']} | "
+                        f"Scenarios: {report['scenario_count']} | "
+                        f"Provider/Model: {report['provider']}/{report['model']}",
+                        style="white",
+                    ),
+                    Text(report["scope_disclaimer"], style="yellow"),
+                ),
+                border_style="cyan",
+                box=box.ROUNDED,
+                padding=(1, 2),
+            )
+        )
+
+        table = Table(title=report["title"], box=box.ROUNDED)
+        table.add_column("Config", style="white", min_width=22)
+        table.add_column("Score", justify="right", no_wrap=True)
+        table.add_column("Valid", justify="right", no_wrap=True)
+        table.add_column("BadID", justify="right", no_wrap=True)
+        table.add_column("Cov", justify="right", no_wrap=True)
+        table.add_column("Grnd", justify="right", no_wrap=True)
+        table.add_column("Trace", justify="right", no_wrap=True)
+        table.add_column("Evid", justify="right", no_wrap=True)
+
+        short_labels = {
+            "single_pass_unverified": "Single-Pass (Unverified)",
+            "multi_agent_unguarded": "Multi-Agent (No Guard)",
+            "verigraph_full": "VeriGraph Full",
+        }
+        for variant in report["variants"]:
+            table.add_row(
+                short_labels.get(variant["variant_id"], variant["label"]),
+                f"{variant['avg_overall_score']:.4f}",
+                f"{variant['avg_citation_validity_rate']:.1%}",
+                str(variant["total_invalid_citations"]),
+                f"{variant['avg_citation_id_coverage']:.1%}",
+                f"{variant['avg_grounded_key_finding_rate']:.1%}",
+                f"{variant['avg_trace_completeness']:.0%}",
+                f"{variant['avg_evidence_count']:.2f}",
+            )
+        console.print(table)
+        if report["mode"] == "offline":
+            console.print("[dim]Avg Tokens: N/A (offline deterministic fake LLM — run with --live for real provider token usage)[/dim]")
+        else:
+            token_summary = ", ".join(
+                f"{short_labels.get(v['variant_id'], v['variant_id'])}={v['avg_tokens']:.0f}"
+                if isinstance(v.get("avg_tokens"), (int, float))
+                else f"{short_labels.get(v['variant_id'], v['variant_id'])}=N/A"
+                for v in report["variants"]
+            )
+            console.print(f"[dim]Avg Tokens: {token_summary}[/dim]")
+        console.print(f"[green][OK] Ablation JSON: {report['json_path']}[/green]")
+        console.print(f"[green][OK] Ablation Markdown: {report['markdown_path']}[/green]")
+        if report.get("saved_markdown_path"):
+            console.print(f"[green][OK] Saved snapshot: {report['saved_markdown_path']}[/green]")
+        return 0
+    except Exception as e:
+        error_console.print(f"[red][ERR] Ablation benchmark failed: {e}[/red]")
+        return 1
+
+
 def execute_evaluation(args: argparse.Namespace) -> int:
     """Run evaluation scenarios and print a compact dashboard."""
     try:
@@ -1472,26 +1576,62 @@ def parse_args(argv: Any) -> argparse.Namespace:
     argv = list(argv or [])
 
     root_parser = argparse.ArgumentParser(
-        description="SDYJ 深度研究系统 - 基于 LangGraph 的多智能体研究系统",
+        description="VeriGraph (SDYJ_Agents) - Evidence-Grounded LangGraph Multi-Agent Research System",
         epilog=(
-            "示例：\n"
-            "  python main.py research \"Transformer 架构最新进展\"\n"
-            "  python main.py \"Transformer 架构最新进展\"\n"
-            "  python main.py list-models deepseek\n"
-            "  python main.py eval --max-scenarios 1\n"
-            "  python main.py inspect-run\n"
-            "  python main.py config-info"
+            "Examples:\n"
+            "  python main.py demo                                    # 30s Zero-Key interactive HITL demo\n"
+            "  python main.py demo --auto-approve                     # Non-interactive Zero-Key demo\n"
+            "  python main.py benchmark ablation                      # Offline guardrail ablation (6 scenarios)\n"
+            "  python main.py benchmark run --fail-under 0.75         # CI benchmark gate\n"
+            "  python main.py replay examples/sample_trace.json       # Deterministic offline replay\n"
+            "  python main.py research \"Compare LangGraph vs AutoGen\" # Live research (requires API key)\n"
+            "  python main.py inspect-run                             # Inspect latest Trace v2 bundle"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     root_parser.add_argument(
         "--version",
         action="version",
-        version="SDYJ Deep Research System 0.5.0"
+        version="VeriGraph 0.6.0 (SDYJ_Agents)"
     )
 
     if argv and argv[0] in {"-h", "--help", "--version"}:
         root_parser.parse_args(argv)
+
+    if argv and argv[0] == "demo":
+        parser = argparse.ArgumentParser(
+            description="Run the Zero-Key interactive VeriGraph demo (no API keys required)"
+        )
+        parser.add_argument(
+            "--auto-approve",
+            action="store_true",
+            help="Skip interactive HITL prompt and auto-approve the plan",
+        )
+        parser.add_argument(
+            "--simulate-revision",
+            action="store_true",
+            help="Automatically demonstrate one HITL plan revision loop before approval",
+        )
+        parser.add_argument(
+            "--max-iterations",
+            type=int,
+            default=2,
+            help="Maximum retrieval iterations (default: 2)",
+        )
+        parser.add_argument(
+            "--output-format",
+            default="markdown",
+            choices=["markdown", "html", "json"],
+            help="Demo report format (default: markdown)",
+        )
+        parser.add_argument(
+            "--output-dir",
+            default=saved_config.get("output_dir", "./outputs"),
+            help="Directory for demo trace and report bundle (default: ./outputs)",
+        )
+        args = parser.parse_args(argv[1:])
+        args.command = "demo"
+        return args
 
     if argv and argv[0] == "list-models":
         parser = argparse.ArgumentParser(description="列出指定提供商的可用模型")
@@ -1600,6 +1740,65 @@ def parse_args(argv: Any) -> argparse.Namespace:
         args = parser.parse_args(argv[1:])
         args.command = "runs"
         args.runs_command = args.runs_command or "list"
+        return args
+
+    if argv and argv[0] == "benchmark" and len(argv) > 1 and argv[1] == "ablation":
+        parser = argparse.ArgumentParser(
+            description=(
+                "Run reproducible 3-way ablation benchmark "
+                "(offline deterministic guardrail test by default; pass --live for a real LLM)"
+            )
+        )
+        parser.add_argument(
+            "--live",
+            action="store_true",
+            help="Use a real LLM provider instead of the offline deterministic guardrail benchmark",
+        )
+        parser.add_argument(
+            "--provider",
+            default=saved_config.get("provider", "deepseek"),
+            choices=["deepseek", "openai", "claude", "gemini"],
+            help="LLM provider when --live is enabled",
+        )
+        parser.add_argument(
+            "--model",
+            default=saved_config.get("model"),
+            help="LLM model when --live is enabled",
+        )
+        parser.add_argument(
+            "--scenario",
+            action="append",
+            help="Run only specific scenario IDs (repeatable)",
+        )
+        parser.add_argument(
+            "--max-scenarios",
+            type=int,
+            default=None,
+            help="Limit the number of scenarios to run",
+        )
+        parser.add_argument(
+            "--live-search",
+            action="store_true",
+            help="Use live search APIs instead of canned multi-source fixtures",
+        )
+        parser.add_argument(
+            "--max-iterations",
+            type=int,
+            default=2,
+            help="Maximum retrieval iterations per scenario (default: 2)",
+        )
+        parser.add_argument(
+            "--output-dir",
+            default=saved_config.get("output_dir", "./outputs"),
+            help="Output directory for run traces and eval reports",
+        )
+        parser.add_argument(
+            "--save-dir",
+            default=None,
+            help="Optional directory to also write stable JSON + Markdown snapshots (e.g. evals/results)",
+        )
+        args = parser.parse_args(argv[2:])
+        args.command = "benchmark-ablation"
         return args
 
     if argv and argv[0] == "benchmark" and len(argv) > 1 and argv[1] == "compare":
@@ -1755,6 +1954,17 @@ def main(argv: Any = None) -> int:
         if args.runs_command == "list":
             return list_runs(args.output_dir, limit=args.limit)
         return 1
+
+    if args.command == "demo":
+        return execute_demo(args)
+
+    if args.command == "benchmark-ablation":
+        if args.live and not get_api_key_for_provider(args.provider):
+            expected_envs = " or ".join(PROVIDER_API_KEY_ENVS.get(args.provider, ()))
+            error_console.print("[red][ERR] Missing API key for --live ablation.[/red]")
+            error_console.print(f"Set {expected_envs} in .env before running --live.")
+            return 2
+        return execute_ablation(args)
 
     if args.command == "benchmark-compare":
         return compare_benchmark_summaries(args.baseline, args.candidate, as_json=args.json)

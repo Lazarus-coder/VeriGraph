@@ -10,6 +10,7 @@ from ..utils.evidence import (
     extract_body_citations,
     valid_evidence_ids,
 )
+from ..utils.tracing import summarize_trace_tokens
 
 
 def _contains_term(text: str, term: str) -> bool:
@@ -171,6 +172,10 @@ def evaluate_state(
     evidence_items = state.get("evidence_items") or []
 
     evidence_metrics = calculate_evidence_metrics(research_results, evidence_items, report)
+    node_latency_ms = sum(
+        int(item.get("latency_ms") or 0) for item in (trace or {}).get("nodes", [])
+    )
+    total_tokens = summarize_trace_tokens(trace)
     metrics = {
         "scenario_id": scenario["id"],
         "plan_coverage": _plan_coverage(plan, report, scenario.get("required_terms", [])),
@@ -186,6 +191,8 @@ def evaluate_state(
             int(call.get("retries") or 0)
             for call in (trace or {}).get("llm_calls", [])
         ),
+        "total_latency_ms": node_latency_ms,
+        "total_tokens": total_tokens,
         **evidence_metrics,
     }
 
