@@ -1,0 +1,12 @@
+{
+  "server_url": "http://localhost:8080",
+  "api_key_env": "MCP_API_KEY",
+  "timeout_seconds": 20,
+  "tools": [
+    {
+      "name": "web_search",
+      "description": "External web or internal knowledge-base search exposed over HTTP",
+      "enabled": true
+    }
+  ]
+}

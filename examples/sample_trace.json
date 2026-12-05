@@ -1,13 +1,13 @@
 {
   "schema_version": "2.0",
-  "run_id": "20260502_034741_6c238436",
-  "mode": "eval",
-  "scenario_id": "agent_reliability_hard",
-  "created_at": "2026-05-02T03:47:41.000Z",
-  "completed_at": "2026-05-02T03:47:41.120Z",
-  "query": "Design a reproducible evaluation plan for a RAG + web + MCP research agent.",
-  "provider": "fake",
-  "model": "fake-eval-llm",
+  "run_id": "20261205_074951_85deb7bc",
+  "mode": "demo",
+  "scenario_id": "verigraph_architecture_demo",
+  "created_at": "2026-12-05T07:49:51.465Z",
+  "completed_at": "2026-12-05T07:49:51.638Z",
+  "query": "Compare LangGraph, AutoGen, and CrewAI for production multi-agent research workflows focusing on HITL checkpoints, citation grounding, and reproducible evals.",
+  "provider": "offline-demo",
+  "model": "verigraph-offline-demo",
   "config": {
     "max_iterations": 2,
     "auto_approve": true,
@@ -15,13 +15,31 @@
   },
   "nodes": [
     {
+      "node": "coordinator",
+      "latency_ms": 0,
+      "status": "ok",
+      "metadata": {
+        "query_type": "RESEARCH"
+      },
+      "timestamp": "2026-12-05T07:49:51.551Z"
+    },
+    {
       "node": "planner",
-      "latency_ms": 1,
+      "latency_ms": 3,
       "status": "ok",
       "metadata": {
         "sub_tasks": 2
       },
-      "timestamp": "2026-05-02T03:47:41.010Z"
+      "timestamp": "2026-12-05T07:49:51.576Z"
+    },
+    {
+      "node": "human_review",
+      "latency_ms": 0,
+      "status": "ok",
+      "metadata": {
+        "approved": true
+      },
+      "timestamp": "2026-12-05T07:49:51.595Z"
     },
     {
       "node": "researcher",
@@ -31,68 +49,239 @@
         "iteration_count": 1,
         "evidence_count": 5
       },
-      "timestamp": "2026-05-02T03:47:41.040Z"
+      "timestamp": "2026-12-05T07:49:51.599Z"
+    },
+    {
+      "node": "researcher",
+      "latency_ms": 0,
+      "status": "ok",
+      "metadata": {
+        "iteration_count": 2,
+        "evidence_count": 5
+      },
+      "timestamp": "2026-12-05T07:49:51.606Z"
     },
     {
       "node": "rapporteur",
-      "latency_ms": 4,
+      "latency_ms": 8,
       "status": "ok",
       "metadata": {
+        "raw_url_count": 12,
+        "duplicate_url_count": 7,
+        "duplicate_url_ratio": 0.5833333333333334,
         "evidence_count": 5,
         "citation_count": 5,
-        "tool_success_rate": 1.0
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.1312217194570138,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "generation_citation_validity_rate": 0.9615384615384616,
+        "generation_invalid_citation_count": 1,
+        "generation_invalid_citation_ids": [
+          "E99"
+        ],
+        "degraded_event_count": 0,
+        "degraded": false,
+        "llm_cited_bullet_count": 6,
+        "heuristic_citation_fallback_count": 0
       },
-      "timestamp": "2026-05-02T03:47:41.090Z"
+      "timestamp": "2026-12-05T07:49:51.620Z"
     }
   ],
   "llm_calls": [
     {
       "call_id": "L1",
-      "model": "fake-eval-llm",
+      "model": "verigraph-offline-demo",
       "latency_ms": 0,
-      "prompt_chars": 924,
+      "prompt_chars": 664,
       "response_chars": 8,
-      "prompt_hash": "example-prompt-hash",
-      "response_hash": "example-response-hash",
-      "prompt_preview": "Classify the query...",
+      "prompt_hash": "a2abffa15025db58b849f3625ae1993772dfa37479369ead1b82247aaddb254a",
+      "response_hash": "dd7c11fb60b05928ff8defec8a270ceaf839bc5511cb35fa2bda5b269fc67454",
+      "temperature": null,
+      "max_tokens": null,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: coordinator_classify_query]  你是SDYJ深度研究系统的协调器。请分析用户的查询并分类其类型。  用户查询：Compare LangGraph, AutoGen, and CrewAI",
       "response_preview": "RESEARCH",
       "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
       "error": null,
-      "timestamp": "2026-05-02T03:47:41.001Z"
+      "timestamp": "2026-12-05T07:49:51.507Z"
+    },
+    {
+      "call_id": "L2",
+      "model": "verigraph-offline-demo",
+      "latency_ms": 0,
+      "prompt_chars": 1162,
+      "response_chars": 976,
+      "prompt_hash": "84d6635ac0dd85dfcf225fe71c2ae93cc914192bf44f086289d08a7d295c4e14",
+      "response_hash": "81e10a03c554680aa9b61ad9a38a01d7daf4bfaa5711686c84043299820c43dd",
+      "temperature": 0.7,
+      "max_tokens": null,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: planner_create_plan]  You are a research planner. Create a detailed research plan for the following query:",
+      "response_preview": "{   \"research_goal\": \"Evaluate LangGraph, AutoGen, and CrewAI trade-offs for controllable multi-agent research with HITL checkpoints and verified citations.\",   \"sub_tasks\": [     {       \"task_id\": 1,       \"description\": \"Audit state mach",
+      "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.576Z"
+    },
+    {
+      "call_id": "L3",
+      "model": "verigraph-offline-demo",
+      "latency_ms": 0,
+      "prompt_chars": 2288,
+      "response_chars": 2,
+      "prompt_hash": "b2053c5847d185bdd9e6932b2625ec2bf9abbac0c8fddde440ff4bc3d4910998",
+      "response_hash": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a",
+      "temperature": 0.3,
+      "max_tokens": null,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: planner_evaluate_context]  Evaluate whether the gathered research context is sufficient to answer the quer",
+      "response_preview": "NO",
+      "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.604Z"
+    },
+    {
+      "call_id": "L4",
+      "model": "verigraph-offline-demo",
+      "latency_ms": 0,
+      "prompt_chars": 2485,
+      "response_chars": 620,
+      "prompt_hash": "87f0839bc6e5e315712e1ca5f061a260f0bbb90df744c808a8850ac4f0d1a16b",
+      "response_hash": "f43120e7de1944f9db26b23df89d39874cece8e0122aff2ccc0c8e62541903a4",
+      "temperature": 0.5,
+      "max_tokens": 2000,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_summarize]  你是一位资深的学术研究分析师，专注于撰写高质量的研究报告执行摘要。  # 任务说明 基于以下研究发现，为研究问题撰写一份结构化的执行摘要（Executive Summ",
+      "response_preview": "Production multi-agent research systems fail less from weak prose than from uncontrolled planning loops, unverified citations, and opaque crashes [E1][E4]. Stateful graph runtimes such as LangGraph provide explicit checkpointing and pre-exe",
+      "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.614Z"
+    },
+    {
+      "call_id": "L5",
+      "model": "verigraph-offline-demo",
+      "latency_ms": 0,
+      "prompt_chars": 1649,
+      "response_chars": 1044,
+      "prompt_hash": "6303319f26a11fc4adab27e3bac070816e0f0a5c376672e25eec21b1236f20fa",
+      "response_hash": "362543a0bee2143f8c0b7042658991b9c517d07229bc5515bc1fb39f3323f41f",
+      "temperature": 0.5,
+      "max_tokens": null,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_organize_info]  你是一位专业的信息架构师，擅长从复杂研究内容中提取和组织核心主题。  # 任务说明 基于以下研究摘要，识别并提取3-6个主要研究主题或核心议题。  ## 研究",
+      "response_preview": "{   \"themes\": [     {       \"name\": \"Stateful Control & Human-in-the-Loop Gates\",       \"key_points\": [         \"Explicit graph checkpoints with pre-execution interrupts let humans revise plans before broad tool calls execute [E1][E5].\",   ",
+      "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.616Z"
+    },
+    {
+      "call_id": "L6",
+      "model": "verigraph-offline-demo",
+      "latency_ms": 0,
+      "prompt_chars": 3674,
+      "response_chars": 621,
+      "prompt_hash": "fb1a3a19c45fe6883b7c6717051d7805b457e6259672d84d7bb6f927684d1271",
+      "response_hash": "10c5124573f82eb2a293f455c1acb9bb2fda45e4234d6c2fe491ef3e6cc63106",
+      "temperature": 0.6,
+      "max_tokens": 2000,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_synthesized_analysis]  你是一位顶尖的研究分析专家，擅长深度整合多源信息，进行系统性分析和批判性思考。  # 任务说明 基于研究问题、摘要和原始资料，撰写一份高质量的深",
+      "response_preview": "### Architecture Trade-offs Compared with free-form conversational agent loops, an explicit LangGraph state machine bounds recursion, exposes every routing decision, and makes human review a first-class interrupt rather than an ad-hoc promp",
+      "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.618Z"
+    },
+    {
+      "call_id": "L7",
+      "model": "verigraph-offline-demo",
+      "latency_ms": 0,
+      "prompt_chars": 1862,
+      "response_chars": 299,
+      "prompt_hash": "c9cc6c647b5191f99f2314b62336ef2260ed45955c027236ebc6e6cbab8c9852",
+      "response_hash": "d3417906c412f4fed2c217bd6e8f7989a03e38c7943d65665ca1e61ddc898e27",
+      "temperature": 0.5,
+      "max_tokens": 800,
+      "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_conclusion]  你是一位资深的研究顾问，擅长提炼核心发现并提出前瞻性建议。  # 任务说明 基于研究问题和摘要，撰写一个结构完整、具有指导意义的研究结论部分。  ## 研究问题 \"",
+      "response_preview": "Teams building research agents for production should prioritize controllable state transitions, explicit HITL checkpoints, deterministic citation validation, and replayable traces. These four engineering guardrails turn an unpredictable mul",
+      "usage": null,
+      "retries": 0,
+      "attempt_errors": [],
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.620Z"
     }
   ],
   "tool_calls": [
     {
       "tool_call_id": "T1",
       "source": "tavily",
-      "query": "agent evaluation trace evidence citation latency cost",
+      "query": "LangGraph durable checkpoints human in the loop overview",
       "task_id": 1,
       "latency_ms": 0,
       "result_count": 4,
       "error": null,
-      "timestamp": "2026-05-02T03:47:41.035Z"
+      "timestamp": "2026-12-05T07:49:51.599Z"
     },
     {
       "tool_call_id": "T2",
       "source": "arxiv",
-      "query": "agent evaluation trace evidence citation latency cost",
+      "query": "LangGraph durable checkpoints human in the loop overview",
       "task_id": 1,
       "latency_ms": 0,
       "result_count": 2,
       "error": null,
-      "timestamp": "2026-05-02T03:47:41.036Z"
+      "timestamp": "2026-12-05T07:49:51.599Z"
+    },
+    {
+      "tool_call_id": "T3",
+      "source": "tavily",
+      "query": "citation verification tracing MCP architecture agents",
+      "task_id": 2,
+      "latency_ms": 0,
+      "result_count": 4,
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.606Z"
+    },
+    {
+      "tool_call_id": "T4",
+      "source": "arxiv",
+      "query": "citation verification tracing MCP architecture agents",
+      "task_id": 2,
+      "latency_ms": 0,
+      "result_count": 2,
+      "error": null,
+      "timestamp": "2026-12-05T07:49:51.606Z"
     }
   ],
   "events": [
     {
       "event_id": "evt_000001",
       "seq": 1,
+      "parent_event_id": null,
       "event_type": "llm_call",
       "name": "L1",
       "node": null,
       "status": "ok",
-      "timestamp": "2026-05-02T03:47:41.001Z",
+      "timestamp": "2026-12-05T07:49:51.507Z",
       "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "a2abffa15025db58b849f3625ae1993772dfa37479369ead1b82247aaddb254a",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: coordinator_classify_query]  你是SDYJ深度研究系统的协调器。请分析用户的查询并分类其类型。  用户查询：Compare LangGraph, AutoGen, and CrewAI",
+        "temperature": null,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "dd7c11fb60b05928ff8defec8a270ceaf839bc5511cb35fa2bda5b269fc67454",
+        "response_preview": "RESEARCH",
+        "usage": null
+      },
       "metadata": {
         "call_id": "L1"
       },
@@ -101,26 +290,781 @@
     {
       "event_id": "evt_000002",
       "seq": 2,
-      "event_type": "decision",
-      "name": "route_planner",
+      "parent_event_id": null,
+      "event_type": "node_start",
+      "name": "coordinator",
       "node": "coordinator",
       "status": "ok",
-      "timestamp": "2026-05-02T03:47:41.004Z",
+      "timestamp": "2026-12-05T07:49:51.551Z",
       "latency_ms": null,
+      "input_snapshot": {
+        "query": "Compare LangGraph, AutoGen, and CrewAI for production multi-agent research workflows focusing on HITL checkpoints, citation grounding, and reproducible evals.",
+        "query_type": "RESEARCH"
+      },
+      "output_snapshot": null,
       "metadata": {},
       "error": null
     },
     {
       "event_id": "evt_000003",
       "seq": 3,
+      "parent_event_id": null,
+      "event_type": "node_end",
+      "name": "coordinator",
+      "node": "coordinator",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.551Z",
+      "latency_ms": 0,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "query_type": "RESEARCH"
+      },
+      "metadata": {
+        "query_type": "RESEARCH"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000004",
+      "seq": 4,
+      "parent_event_id": null,
+      "event_type": "decision",
+      "name": "route_planner",
+      "node": "coordinator",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.551Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "decision": "route_planner",
+        "reason": "research query"
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000005",
+      "seq": 5,
+      "parent_event_id": null,
+      "event_type": "node_start",
+      "name": "planner",
+      "node": "planner",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.572Z",
+      "latency_ms": null,
+      "input_snapshot": {
+        "query": "Compare LangGraph, AutoGen, and CrewAI for production multi-agent research workflows focusing on HITL checkpoints, citation grounding, and reproducible evals.",
+        "has_plan": false,
+        "has_feedback": false
+      },
+      "output_snapshot": null,
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000006",
+      "seq": 6,
+      "parent_event_id": null,
+      "event_type": "llm_call",
+      "name": "L2",
+      "node": null,
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.576Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "84d6635ac0dd85dfcf225fe71c2ae93cc914192bf44f086289d08a7d295c4e14",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: planner_create_plan]  You are a research planner. Create a detailed research plan for the following query:",
+        "temperature": 0.7,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "81e10a03c554680aa9b61ad9a38a01d7daf4bfaa5711686c84043299820c43dd",
+        "response_preview": "{   \"research_goal\": \"Evaluate LangGraph, AutoGen, and CrewAI trade-offs for controllable multi-agent research with HITL checkpoints and verified citations.\",   \"sub_tasks\": [     {       \"task_id\": 1,       \"description\": \"Audit state mach",
+        "usage": null
+      },
+      "metadata": {
+        "call_id": "L2"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000007",
+      "seq": 7,
+      "parent_event_id": null,
+      "event_type": "node_end",
+      "name": "planner",
+      "node": "planner",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.576Z",
+      "latency_ms": 3,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "sub_tasks": 2
+      },
+      "metadata": {
+        "sub_tasks": 2
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000008",
+      "seq": 8,
+      "parent_event_id": null,
+      "event_type": "decision",
+      "name": "plan_auto_approved_at_interrupt",
+      "node": "human_review",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.587Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "decision": "plan_auto_approved_at_interrupt",
+        "reason": "auto_approve stream interrupt handling"
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000009",
+      "seq": 9,
+      "parent_event_id": null,
+      "event_type": "node_start",
+      "name": "human_review",
+      "node": "human_review",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.595Z",
+      "latency_ms": null,
+      "input_snapshot": {
+        "auto_approve": true,
+        "plan_approved": true
+      },
+      "output_snapshot": null,
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000010",
+      "seq": 10,
+      "parent_event_id": null,
+      "event_type": "decision",
+      "name": "plan_auto_approved",
+      "node": "human_review",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.595Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "decision": "plan_auto_approved",
+        "reason": "auto_approve_plan is enabled"
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000011",
+      "seq": 11,
+      "parent_event_id": null,
+      "event_type": "node_end",
+      "name": "human_review",
+      "node": "human_review",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.595Z",
+      "latency_ms": 0,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "approved": true
+      },
+      "metadata": {
+        "approved": true
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000012",
+      "seq": 12,
+      "parent_event_id": null,
+      "event_type": "decision",
+      "name": "route_researcher",
+      "node": "human_review",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.595Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "decision": "route_researcher",
+        "reason": "plan approved"
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000013",
+      "seq": 13,
+      "parent_event_id": null,
+      "event_type": "node_start",
+      "name": "researcher",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.598Z",
+      "latency_ms": null,
+      "input_snapshot": {
+        "iteration_count": 0,
+        "max_iterations": 2,
+        "evidence_count": 0
+      },
+      "output_snapshot": null,
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000014",
+      "seq": 14,
+      "parent_event_id": null,
       "event_type": "tool_call",
       "name": "tavily",
       "node": "researcher",
       "status": "ok",
-      "timestamp": "2026-05-02T03:47:41.035Z",
+      "timestamp": "2026-12-05T07:49:51.599Z",
       "latency_ms": 0,
+      "input_snapshot": {
+        "query": "LangGraph durable checkpoints human in the loop overview",
+        "source": "tavily",
+        "task_id": 1
+      },
+      "output_snapshot": {
+        "result_count": 4,
+        "error": null,
+        "result_preview": {
+          "query": "LangGraph durable checkpoints human in the loop overview",
+          "source": "tavily",
+          "results": [
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.599034",
+          "total_results": 4,
+          "task_id": 1,
+          "latency_ms": 0
+        }
+      },
       "metadata": {
         "tool_call_id": "T1"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000015",
+      "seq": 15,
+      "parent_event_id": null,
+      "event_type": "tool_call",
+      "name": "arxiv",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.599Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "query": "LangGraph durable checkpoints human in the loop overview",
+        "source": "arxiv",
+        "task_id": 1
+      },
+      "output_snapshot": {
+        "result_count": 2,
+        "error": null,
+        "result_preview": {
+          "query": "LangGraph durable checkpoints human in the loop overview",
+          "source": "arxiv",
+          "results": [
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.599125",
+          "total_results": 2,
+          "task_id": 1,
+          "latency_ms": 0
+        }
+      },
+      "metadata": {
+        "tool_call_id": "T2"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000016",
+      "seq": 16,
+      "parent_event_id": null,
+      "event_type": "node_end",
+      "name": "researcher",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.599Z",
+      "latency_ms": 0,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "iteration_count": 1,
+        "evidence_count": 5
+      },
+      "metadata": {
+        "iteration_count": 1,
+        "evidence_count": 5
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000017",
+      "seq": 17,
+      "parent_event_id": null,
+      "event_type": "llm_call",
+      "name": "L3",
+      "node": null,
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.604Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "b2053c5847d185bdd9e6932b2625ec2bf9abbac0c8fddde440ff4bc3d4910998",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: planner_evaluate_context]  Evaluate whether the gathered research context is sufficient to answer the quer",
+        "temperature": 0.3,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a",
+        "response_preview": "NO",
+        "usage": null
+      },
+      "metadata": {
+        "call_id": "L3"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000018",
+      "seq": 18,
+      "parent_event_id": null,
+      "event_type": "decision",
+      "name": "route_researcher",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.604Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "decision": "route_researcher",
+        "reason": "pending task available"
+      },
+      "metadata": {
+        "task_id": 2
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000019",
+      "seq": 19,
+      "parent_event_id": null,
+      "event_type": "node_start",
+      "name": "researcher",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.606Z",
+      "latency_ms": null,
+      "input_snapshot": {
+        "iteration_count": 1,
+        "max_iterations": 2,
+        "evidence_count": 5
+      },
+      "output_snapshot": null,
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000020",
+      "seq": 20,
+      "parent_event_id": null,
+      "event_type": "tool_call",
+      "name": "tavily",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.606Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "query": "citation verification tracing MCP architecture agents",
+        "source": "tavily",
+        "task_id": 2
+      },
+      "output_snapshot": {
+        "result_count": 4,
+        "error": null,
+        "result_preview": {
+          "query": "citation verification tracing MCP architecture agents",
+          "source": "tavily",
+          "results": [
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.606219",
+          "total_results": 4,
+          "task_id": 2,
+          "latency_ms": 0
+        }
+      },
+      "metadata": {
+        "tool_call_id": "T3"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000021",
+      "seq": 21,
+      "parent_event_id": null,
+      "event_type": "tool_call",
+      "name": "arxiv",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.606Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "query": "citation verification tracing MCP architecture agents",
+        "source": "arxiv",
+        "task_id": 2
+      },
+      "output_snapshot": {
+        "result_count": 2,
+        "error": null,
+        "result_preview": {
+          "query": "citation verification tracing MCP architecture agents",
+          "source": "arxiv",
+          "results": [
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            },
+            {
+              "title": "<max-depth>",
+              "url": "<max-depth>",
+              "snippet": "<max-depth>",
+              "relevance_score": "<max-depth>",
+              "metadata": "<max-depth>"
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.606306",
+          "total_results": 2,
+          "task_id": 2,
+          "latency_ms": 0
+        }
+      },
+      "metadata": {
+        "tool_call_id": "T4"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000022",
+      "seq": 22,
+      "parent_event_id": null,
+      "event_type": "node_end",
+      "name": "researcher",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.606Z",
+      "latency_ms": 0,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "iteration_count": 2,
+        "evidence_count": 5
+      },
+      "metadata": {
+        "iteration_count": 2,
+        "evidence_count": 5
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000023",
+      "seq": 23,
+      "parent_event_id": null,
+      "event_type": "decision",
+      "name": "route_rapporteur",
+      "node": "researcher",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.606Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "decision": "route_rapporteur",
+        "reason": "max iterations reached"
+      },
+      "metadata": {
+        "iteration_count": 2,
+        "max_iterations": 2
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000024",
+      "seq": 24,
+      "parent_event_id": null,
+      "event_type": "node_start",
+      "name": "rapporteur",
+      "node": "rapporteur",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.612Z",
+      "latency_ms": null,
+      "input_snapshot": {
+        "research_batches": 4,
+        "evidence_count": 5,
+        "output_format": "markdown"
+      },
+      "output_snapshot": null,
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000025",
+      "seq": 25,
+      "parent_event_id": null,
+      "event_type": "llm_call",
+      "name": "L4",
+      "node": null,
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.614Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "87f0839bc6e5e315712e1ca5f061a260f0bbb90df744c808a8850ac4f0d1a16b",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_summarize]  你是一位资深的学术研究分析师，专注于撰写高质量的研究报告执行摘要。  # 任务说明 基于以下研究发现，为研究问题撰写一份结构化的执行摘要（Executive Summ",
+        "temperature": 0.5,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "f43120e7de1944f9db26b23df89d39874cece8e0122aff2ccc0c8e62541903a4",
+        "response_preview": "Production multi-agent research systems fail less from weak prose than from uncontrolled planning loops, unverified citations, and opaque crashes [E1][E4]. Stateful graph runtimes such as LangGraph provide explicit checkpointing and pre-exe",
+        "usage": null
+      },
+      "metadata": {
+        "call_id": "L4"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000026",
+      "seq": 26,
+      "parent_event_id": null,
+      "event_type": "llm_call",
+      "name": "L5",
+      "node": null,
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.616Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "6303319f26a11fc4adab27e3bac070816e0f0a5c376672e25eec21b1236f20fa",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_organize_info]  你是一位专业的信息架构师，擅长从复杂研究内容中提取和组织核心主题。  # 任务说明 基于以下研究摘要，识别并提取3-6个主要研究主题或核心议题。  ## 研究",
+        "temperature": 0.5,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "362543a0bee2143f8c0b7042658991b9c517d07229bc5515bc1fb39f3323f41f",
+        "response_preview": "{   \"themes\": [     {       \"name\": \"Stateful Control & Human-in-the-Loop Gates\",       \"key_points\": [         \"Explicit graph checkpoints with pre-execution interrupts let humans revise plans before broad tool calls execute [E1][E5].\",   ",
+        "usage": null
+      },
+      "metadata": {
+        "call_id": "L5"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000027",
+      "seq": 27,
+      "parent_event_id": null,
+      "event_type": "llm_call",
+      "name": "L6",
+      "node": null,
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.618Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "fb1a3a19c45fe6883b7c6717051d7805b457e6259672d84d7bb6f927684d1271",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_synthesized_analysis]  你是一位顶尖的研究分析专家，擅长深度整合多源信息，进行系统性分析和批判性思考。  # 任务说明 基于研究问题、摘要和原始资料，撰写一份高质量的深",
+        "temperature": 0.6,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "10c5124573f82eb2a293f455c1acb9bb2fda45e4234d6c2fe491ef3e6cc63106",
+        "response_preview": "### Architecture Trade-offs Compared with free-form conversational agent loops, an explicit LangGraph state machine bounds recursion, exposes every routing decision, and makes human review a first-class interrupt rather than an ad-hoc promp",
+        "usage": null
+      },
+      "metadata": {
+        "call_id": "L6"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000028",
+      "seq": 28,
+      "parent_event_id": null,
+      "event_type": "llm_call",
+      "name": "L7",
+      "node": null,
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.620Z",
+      "latency_ms": 0,
+      "input_snapshot": {
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "c9cc6c647b5191f99f2314b62336ef2260ed45955c027236ebc6e6cbab8c9852",
+        "prompt_preview": "--- CURRENT_TIME: 2026-12-05 15:49:51 --- [PROMPT_ID: rapporteur_conclusion]  你是一位资深的研究顾问，擅长提炼核心发现并提出前瞻性建议。  # 任务说明 基于研究问题和摘要，撰写一个结构完整、具有指导意义的研究结论部分。  ## 研究问题 \"",
+        "temperature": 0.5,
+        "max_tokens": "[REDACTED]"
+      },
+      "output_snapshot": {
+        "response_hash": "d3417906c412f4fed2c217bd6e8f7989a03e38c7943d65665ca1e61ddc898e27",
+        "response_preview": "Teams building research agents for production should prioritize controllable state transitions, explicit HITL checkpoints, deterministic citation validation, and replayable traces. These four engineering guardrails turn an unpredictable mul",
+        "usage": null
+      },
+      "metadata": {
+        "call_id": "L7"
+      },
+      "error": null
+    },
+    {
+      "event_id": "evt_000029",
+      "seq": 29,
+      "parent_event_id": null,
+      "event_type": "artifact",
+      "name": "report_summary",
+      "node": "rapporteur",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.620Z",
+      "latency_ms": null,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "format": "markdown",
+        "source_count": 4,
+        "evidence_count": 5,
+        "citation_count": 5
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "event_id": "evt_000030",
+      "seq": 30,
+      "parent_event_id": null,
+      "event_type": "node_end",
+      "name": "rapporteur",
+      "node": "rapporteur",
+      "status": "ok",
+      "timestamp": "2026-12-05T07:49:51.620Z",
+      "latency_ms": 8,
+      "input_snapshot": null,
+      "output_snapshot": {
+        "raw_url_count": 12,
+        "duplicate_url_count": 7,
+        "duplicate_url_ratio": 0.5833333333333334,
+        "evidence_count": 5,
+        "citation_count": 5,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.1312217194570138,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "generation_citation_validity_rate": 0.9615384615384616,
+        "generation_invalid_citation_count": 1,
+        "generation_invalid_citation_ids": [
+          "E99"
+        ],
+        "degraded_event_count": 0,
+        "degraded": false,
+        "llm_cited_bullet_count": 6,
+        "heuristic_citation_fallback_count": 0
+      },
+      "metadata": {
+        "raw_url_count": 12,
+        "duplicate_url_count": 7,
+        "duplicate_url_ratio": 0.5833333333333334,
+        "evidence_count": 5,
+        "citation_count": 5,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.1312217194570138,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "generation_citation_validity_rate": 0.9615384615384616,
+        "generation_invalid_citation_count": 1,
+        "generation_invalid_citation_ids": [
+          "E99"
+        ],
+        "degraded_event_count": 0,
+        "degraded": false,
+        "llm_cited_bullet_count": 6,
+        "heuristic_citation_fallback_count": 0
       },
       "error": null
     }
@@ -129,8 +1073,51 @@
     "llm_calls": [
       {
         "call_id": "L1",
-        "model": "fake-eval-llm",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "8141f9e3761df196acc5d1f9d5db650357839a97e95e7d388831a02b48785c98",
         "response": "RESEARCH",
+        "error": null
+      },
+      {
+        "call_id": "L2",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "7f78df3ea87d93b7539b6a21b010b676a11751787e0e1a122f009a803aa48983",
+        "response": "{\n  \"research_goal\": \"Evaluate LangGraph, AutoGen, and CrewAI trade-offs for controllable multi-agent research with HITL checkpoints and verified citations.\",\n  \"sub_tasks\": [\n    {\n      \"task_id\": 1,\n      \"description\": \"Audit state machine orchestration, HITL interrupts, and durable resume\",\n      \"search_queries\": [\n        \"LangGraph durable checkpoints human in the loop overview\"\n      ],\n      \"sources\": [\n        \"tavily\",\n        \"arxiv\"\n      ],\n      \"priority\": 1\n    },\n    {\n      \"task_id\": 2,\n      \"description\": \"Compare citation grounding, tracing spans, and MCP tool boundaries\",\n      \"search_queries\": [\n        \"citation verification tracing MCP architecture agents\"\n      ],\n      \"sources\": [\n        \"tavily\",\n        \"arxiv\"\n      ],\n      \"priority\": 2\n    }\n  ],\n  \"completion_criteria\": \"Produce an evidence-grounded report covering state control, HITL review, citation validation, and trace-level evaluation.\",\n  \"estimated_iterations\": 2\n}",
+        "error": null
+      },
+      {
+        "call_id": "L3",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "04159d5e87def1e69e6c80c01c07334366bbb6fde49b556135826260857eafb3",
+        "response": "NO",
+        "error": null
+      },
+      {
+        "call_id": "L4",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "2eba6fff310a6c77c1e0ff37dc5973d570768f05e23cab86f40be498a62c8b70",
+        "response": "Production multi-agent research systems fail less from weak prose than from uncontrolled planning loops, unverified citations, and opaque crashes [E1][E4]. Stateful graph runtimes such as LangGraph provide explicit checkpointing and pre-execution human approval gates that stop expensive retrieval drift before tools run [E1][E5]. Pairing structured tool tracing with standardized MCP tool boundaries enables deterministic replay and regression debugging [E2][E3]. Finally, post-generation citation auditing strips fabricated references (such as an injected invalid marker [E99]) before the report reaches the user [E4].",
+        "error": null
+      },
+      {
+        "call_id": "L5",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "8d53844a79bb30d956d6e7a5dc8a33d232d6393845be280dceca04c29b0c7293",
+        "response": "{\n  \"themes\": [\n    {\n      \"name\": \"Stateful Control & Human-in-the-Loop Gates\",\n      \"key_points\": [\n        \"Explicit graph checkpoints with pre-execution interrupts let humans revise plans before broad tool calls execute [E1][E5].\",\n        \"Durable SQLite checkpoints allow interrupted or crashed runs to resume from the last completed super-step [E1].\"\n      ]\n    },\n    {\n      \"name\": \"Evidence Normalization & Citation Verification\",\n      \"key_points\": [\n        \"URL normalization deduplicates mirror fragments before assigning stable E1..En identifiers [E1][E4].\",\n        \"Post-generation citation validation strips fabricated IDs so body coverage cannot be inflated [E4].\"\n      ]\n    },\n    {\n      \"name\": \"Trace v2 Observability & Tool Boundaries\",\n      \"key_points\": [\n        \"Capturing node spans, LLM hashes, and tool payloads supports deterministic offline replay and run diffs [E2].\",\n        \"Standardized MCP interfaces isolate external tool schemas and error boundaries from agent prompts [E3].\"\n      ]\n    }\n  ]\n}",
+        "error": null
+      },
+      {
+        "call_id": "L6",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "19230853a56b8294a0ee6ce9a9159d1a38c8b28752ecfb7e95c7052f96dcbebe",
+        "response": "### Architecture Trade-offs\nCompared with free-form conversational agent loops, an explicit LangGraph state machine bounds recursion, exposes every routing decision, and makes human review a first-class interrupt rather than an ad-hoc prompt turn [E1][E5].\n\n### Anti-Hallucination & Replay Guarantees\nNormalizing multi-source search outputs (Tavily + arXiv) into deduplicated evidence records (`E1`..`E5`) enforces a strict contract between retrieval and synthesis [E4]. Combined with Trace v2 prompt-hash caching and MCP error boundaries, regressions can be reproduced offline without paying for live API calls [E2][E3].",
+        "error": null
+      },
+      {
+        "call_id": "L7",
+        "model": "verigraph-offline-demo",
+        "prompt_hash": "904830c951fe494597fff8297e285220cd387fb5cf757779c023a41dfe18d1a6",
+        "response": "Teams building research agents for production should prioritize controllable state transitions, explicit HITL checkpoints, deterministic citation validation, and replayable traces. These four engineering guardrails turn an unpredictable multi-agent prototype into an auditable, benchmarkable system.",
         "error": null
       }
     ],
@@ -138,36 +1125,232 @@
       {
         "tool_call_id": "T1",
         "source": "tavily",
-        "query": "agent evaluation trace evidence citation latency cost",
+        "query": "LangGraph durable checkpoints human in the loop overview",
         "task_id": 1,
         "result": {
-          "query": "agent evaluation trace evidence citation latency cost",
+          "query": "LangGraph durable checkpoints human in the loop overview",
           "source": "tavily",
-          "results": []
+          "results": [
+            {
+              "title": "LangGraph Overview: Durable Execution and Human-in-the-Loop",
+              "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+              "snippet": "LangGraph models agent workflows as stateful graphs with persistent checkpoints, explicit interrupt gates for human review, and resume semantics across failures.",
+              "relevance_score": 0.96,
+              "metadata": {
+                "published_date": "2026-04-12"
+              }
+            },
+            {
+              "title": "OpenAI Agents SDK: Tracing and Run Inspection",
+              "url": "https://openai.github.io/openai-agents-python/tracing/",
+              "snippet": "Structured tracing captures LLM generations, tool invocations, handoffs, and errors as inspectable spans for regression testing.",
+              "relevance_score": 0.91,
+              "metadata": {
+                "published_date": "2026-03-18"
+              }
+            },
+            {
+              "title": "LangGraph Overview Mirror (Duplicate Source Test)",
+              "url": "https://docs.langchain.com/oss/python/langgraph/overview#checkpoints",
+              "snippet": "Duplicate fragment URL pointing to the same LangGraph overview page, used to verify URL normalization and deduplication.",
+              "relevance_score": 0.55,
+              "metadata": {
+                "published_date": "2026-04-12"
+              }
+            },
+            {
+              "title": "Model Context Protocol Architecture Specification",
+              "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+              "snippet": "MCP standardizes tool discovery, structured inputs/outputs, and error boundaries between agent hosts and external data servers.",
+              "relevance_score": 0.89,
+              "metadata": {
+                "published_date": "2026-04-05"
+              }
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.599034",
+          "total_results": 4,
+          "task_id": 1,
+          "latency_ms": 0
+        }
+      },
+      {
+        "tool_call_id": "T2",
+        "source": "arxiv",
+        "query": "LangGraph durable checkpoints human in the loop overview",
+        "task_id": 1,
+        "result": {
+          "query": "LangGraph durable checkpoints human in the loop overview",
+          "source": "arxiv",
+          "results": [
+            {
+              "title": "Evaluating Citation Grounding in Retrieval-Augmented Research Agents",
+              "url": "https://arxiv.org/abs/2406.11289",
+              "snippet": "Post-generation citation verification and claim-to-evidence auditing substantially reduce fabricated references compared to prompt-only synthesis.",
+              "relevance_score": 0.93,
+              "metadata": {
+                "published": "2025-11-14T00:00:00",
+                "authors": [
+                  "J. Lin",
+                  "M. Patel"
+                ]
+              }
+            },
+            {
+              "title": "Human Approval Gates for Cost-Bounded Multi-Agent Planning",
+              "url": "https://arxiv.org/abs/2502.04192",
+              "snippet": "Inserting a lightweight human approval gate before broad multi-source retrieval lowers wasted tool calls and catches plan drift early.",
+              "relevance_score": 0.88,
+              "metadata": {
+                "published": "2026-02-09T00:00:00",
+                "authors": [
+                  "S. Chen",
+                  "R. Gomez"
+                ]
+              }
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.599125",
+          "total_results": 2,
+          "task_id": 1,
+          "latency_ms": 0
+        }
+      },
+      {
+        "tool_call_id": "T3",
+        "source": "tavily",
+        "query": "citation verification tracing MCP architecture agents",
+        "task_id": 2,
+        "result": {
+          "query": "citation verification tracing MCP architecture agents",
+          "source": "tavily",
+          "results": [
+            {
+              "title": "LangGraph Overview: Durable Execution and Human-in-the-Loop",
+              "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+              "snippet": "LangGraph models agent workflows as stateful graphs with persistent checkpoints, explicit interrupt gates for human review, and resume semantics across failures.",
+              "relevance_score": 0.96,
+              "metadata": {
+                "published_date": "2026-04-12"
+              }
+            },
+            {
+              "title": "OpenAI Agents SDK: Tracing and Run Inspection",
+              "url": "https://openai.github.io/openai-agents-python/tracing/",
+              "snippet": "Structured tracing captures LLM generations, tool invocations, handoffs, and errors as inspectable spans for regression testing.",
+              "relevance_score": 0.91,
+              "metadata": {
+                "published_date": "2026-03-18"
+              }
+            },
+            {
+              "title": "LangGraph Overview Mirror (Duplicate Source Test)",
+              "url": "https://docs.langchain.com/oss/python/langgraph/overview#checkpoints",
+              "snippet": "Duplicate fragment URL pointing to the same LangGraph overview page, used to verify URL normalization and deduplication.",
+              "relevance_score": 0.55,
+              "metadata": {
+                "published_date": "2026-04-12"
+              }
+            },
+            {
+              "title": "Model Context Protocol Architecture Specification",
+              "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+              "snippet": "MCP standardizes tool discovery, structured inputs/outputs, and error boundaries between agent hosts and external data servers.",
+              "relevance_score": 0.89,
+              "metadata": {
+                "published_date": "2026-04-05"
+              }
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.606219",
+          "total_results": 4,
+          "task_id": 2,
+          "latency_ms": 0
+        }
+      },
+      {
+        "tool_call_id": "T4",
+        "source": "arxiv",
+        "query": "citation verification tracing MCP architecture agents",
+        "task_id": 2,
+        "result": {
+          "query": "citation verification tracing MCP architecture agents",
+          "source": "arxiv",
+          "results": [
+            {
+              "title": "Evaluating Citation Grounding in Retrieval-Augmented Research Agents",
+              "url": "https://arxiv.org/abs/2406.11289",
+              "snippet": "Post-generation citation verification and claim-to-evidence auditing substantially reduce fabricated references compared to prompt-only synthesis.",
+              "relevance_score": 0.93,
+              "metadata": {
+                "published": "2025-11-14T00:00:00",
+                "authors": [
+                  "J. Lin",
+                  "M. Patel"
+                ]
+              }
+            },
+            {
+              "title": "Human Approval Gates for Cost-Bounded Multi-Agent Planning",
+              "url": "https://arxiv.org/abs/2502.04192",
+              "snippet": "Inserting a lightweight human approval gate before broad multi-source retrieval lowers wasted tool calls and catches plan drift early.",
+              "relevance_score": 0.88,
+              "metadata": {
+                "published": "2026-02-09T00:00:00",
+                "authors": [
+                  "S. Chen",
+                  "R. Gomez"
+                ]
+              }
+            }
+          ],
+          "timestamp": "2026-12-05T15:49:51.606306",
+          "total_results": 2,
+          "task_id": 2,
+          "latency_ms": 0
         }
       }
     ]
   },
   "artifacts": {
-    "run_dir": "outputs/runs/20260502_034741_6c238436",
-    "trace": "outputs/runs/20260502_034741_6c238436/trace.json",
-    "events": "outputs/runs/20260502_034741_6c238436/events.jsonl",
-    "final_state": "outputs/runs/20260502_034741_6c238436/state.final.json",
-    "report": "outputs/runs/20260502_034741_6c238436/report.md"
+    "run_dir": "outputs/runs/20261205_074951_85deb7bc",
+    "trace": "outputs/runs/20261205_074951_85deb7bc/trace.json",
+    "events": "outputs/runs/20261205_074951_85deb7bc/events.jsonl",
+    "final_state": "outputs/runs/20261205_074951_85deb7bc/state.final.json",
+    "report": "outputs/runs/20261205_074951_85deb7bc/report.md"
+  },
+  "capture": {
+    "prompt": "preview+hash",
+    "response": "full",
+    "tool_result": "full",
+    "snapshots": "safe-preview"
   },
   "report": {
     "format": "markdown",
-    "source_count": 2,
+    "source_count": 4,
     "evidence_count": 5,
     "citation_count": 5
   },
   "metrics": {
-    "overall_score": 1.0,
-    "plan_coverage": 1.0,
-    "citation_id_coverage": 1.0,
-    "duplicate_url_ratio": 0.1667,
+    "raw_url_count": 12,
+    "duplicate_url_count": 7,
+    "duplicate_url_ratio": 0.5833333333333334,
+    "evidence_count": 5,
+    "citation_count": 5,
+    "citation_validity_rate": 1.0,
+    "invalid_citation_count": 0,
+    "citation_density_per_1k_chars": 1.1312217194570138,
     "tool_success_rate": 1.0,
-    "trace_completeness": 1.0
+    "grounded_key_finding_rate": 1.0,
+    "generation_citation_validity_rate": 0.9615384615384616,
+    "generation_invalid_citation_count": 1,
+    "generation_invalid_citation_ids": [
+      "E99"
+    ],
+    "degraded_event_count": 0,
+    "degraded": false,
+    "llm_cited_bullet_count": 6,
+    "heuristic_citation_fallback_count": 0
   },
   "errors": []
 }

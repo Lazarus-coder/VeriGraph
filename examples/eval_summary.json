@@ -1,11 +1,11 @@
 {
-  "created_at": "2026-05-02T11:47:41",
+  "created_at": "2026-12-05T15:49:52.665314",
   "mode": "offline",
   "provider": "fake",
   "model": "fake-eval-llm",
   "live_search": false,
-  "scenario_count": 1,
-  "average_score": 1.0,
+  "scenario_count": 6,
+  "average_score": 0.9465,
   "fail_under": 0.75,
   "passed": true,
   "failed_scenarios": [],
@@ -16,7 +16,315 @@
     "results": [
       {
         "scenario_id": "agent_reliability_hard",
-        "passed": true
+        "passed": true,
+        "fingerprints": [
+          {
+            "scenario_id": "agent_reliability_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "agent_reliability_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 0.6,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 5,
+              "citation_count": 3,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.8956
+            },
+            "failed_thresholds": []
+          },
+          {
+            "scenario_id": "agent_reliability_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "agent_reliability_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 0.6,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 5,
+              "citation_count": 3,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.8956
+            },
+            "failed_thresholds": []
+          }
+        ]
+      },
+      {
+        "scenario_id": "tool_failure_recovery_hard",
+        "passed": true,
+        "fingerprints": [
+          {
+            "scenario_id": "tool_failure_recovery_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "tool_failure_recovery_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 3,
+              "citation_count": 3,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9818
+            },
+            "failed_thresholds": []
+          },
+          {
+            "scenario_id": "tool_failure_recovery_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "tool_failure_recovery_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 3,
+              "citation_count": 3,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9818
+            },
+            "failed_thresholds": []
+          }
+        ]
+      },
+      {
+        "scenario_id": "mcp_rag_ops_hard",
+        "passed": true,
+        "fingerprints": [
+          {
+            "scenario_id": "mcp_rag_ops_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "mcp_rag_ops_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 3,
+              "citation_count": 3,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9828
+            },
+            "failed_thresholds": []
+          },
+          {
+            "scenario_id": "mcp_rag_ops_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "mcp_rag_ops_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 3,
+              "citation_count": 3,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9828
+            },
+            "failed_thresholds": []
+          }
+        ]
+      },
+      {
+        "scenario_id": "llm_failure_recovery_hard",
+        "passed": true,
+        "fingerprints": [
+          {
+            "scenario_id": "llm_failure_recovery_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "llm_failure_recovery_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 2,
+              "citation_count": 2,
+              "tool_success_rate": 0.5,
+              "grounded_key_finding_rate": 0.75,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.8333,
+              "citation_precision": 1.0,
+              "degraded_event_count": 1,
+              "retries_total": 1,
+              "overall_score": 0.8786
+            },
+            "failed_thresholds": []
+          },
+          {
+            "scenario_id": "llm_failure_recovery_hard",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "llm_failure_recovery_hard",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 2,
+              "citation_count": 2,
+              "tool_success_rate": 0.5,
+              "grounded_key_finding_rate": 0.75,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.8333,
+              "citation_precision": 1.0,
+              "degraded_event_count": 1,
+              "retries_total": 1,
+              "overall_score": 0.8786
+            },
+            "failed_thresholds": []
+          }
+        ]
+      },
+      {
+        "scenario_id": "multi_agent_architecture_tradeoffs",
+        "passed": true,
+        "fingerprints": [
+          {
+            "scenario_id": "multi_agent_architecture_tradeoffs",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "multi_agent_architecture_tradeoffs",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 4,
+              "citation_count": 4,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9684
+            },
+            "failed_thresholds": []
+          },
+          {
+            "scenario_id": "multi_agent_architecture_tradeoffs",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "multi_agent_architecture_tradeoffs",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 4,
+              "citation_count": 4,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9684
+            },
+            "failed_thresholds": []
+          }
+        ]
+      },
+      {
+        "scenario_id": "citation_hallucination_stress",
+        "passed": true,
+        "fingerprints": [
+          {
+            "scenario_id": "citation_hallucination_stress",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "citation_hallucination_stress",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 4,
+              "citation_count": 4,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9718
+            },
+            "failed_thresholds": []
+          },
+          {
+            "scenario_id": "citation_hallucination_stress",
+            "passed": true,
+            "metrics": {
+              "scenario_id": "citation_hallucination_stress",
+              "plan_coverage": 1.0,
+              "section_completeness": 1.0,
+              "citation_id_coverage": 1.0,
+              "citation_validity_rate": 1.0,
+              "invalid_citation_count": 0,
+              "evidence_count": 4,
+              "citation_count": 4,
+              "tool_success_rate": 1.0,
+              "grounded_key_finding_rate": 1.0,
+              "trace_completeness": 1.0,
+              "faithfulness_score": 0.875,
+              "citation_precision": 1.0,
+              "degraded_event_count": 0,
+              "retries_total": 0,
+              "overall_score": 0.9718
+            },
+            "failed_thresholds": []
+          }
+        ]
       }
     ]
   },
@@ -24,34 +332,480 @@
     {
       "scenario_id": "agent_reliability_hard",
       "title": "Agent reliability benchmark design",
+      "query": "为一个具备 RAG、网页检索、MCP 工具调用和人工审批节点的企业研究型 Agent 设计一套可复现实验评测方案。要求覆盖任务成功率、证据可靠性、工具失败恢复、成本/延迟、人工干预收益，并给出 ablation study 和上线门槛。",
       "metrics": {
         "scenario_id": "agent_reliability_hard",
-        "overall_score": 1.0,
         "plan_coverage": 1.0,
         "section_completeness": 1.0,
-        "citation_id_coverage": 1.0,
+        "citation_id_coverage": 0.6,
+        "iteration_count": 1,
+        "trace_completeness": 1.0,
+        "degraded_event_count": 0,
+        "retries_total": 0,
+        "total_latency_ms": 10,
+        "total_tokens": null,
+        "raw_url_count": 6,
+        "duplicate_url_count": 1,
+        "duplicate_url_ratio": 0.16666666666666666,
         "evidence_count": 5,
-        "citation_count": 5,
-        "citation_density_per_1k_chars": 2.0842,
-        "duplicate_url_ratio": 0.1667,
+        "citation_count": 3,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.1918951132300357,
         "tool_success_rate": 1.0,
         "grounded_key_finding_rate": 1.0,
-        "trace_completeness": 1.0
+        "overall_score": 0.8956,
+        "judged_claim_count": 4,
+        "faithfulness_score": 0.875,
+        "citation_precision": 1.0,
+        "judge_verdicts": [
+          {
+            "claim_index": 1,
+            "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+            "cited_ids": [
+              "E1"
+            ],
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 3,
+            "claim": "工具 timeout、duplicate URL、空结果和低质量来源都应进入 trace，并由 fallback 策略处理。[E3]",
+            "cited_ids": [
+              "E3"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 4,
+            "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          }
+        ]
       },
       "passed": true,
       "thresholds": {
         "overall_score": 0.72,
         "plan_coverage": 0.7,
         "section_completeness": 0.8,
-        "citation_id_coverage": 0.7,
+        "citation_id_coverage": 0.55,
+        "citation_validity_rate": 0.95,
+        "faithfulness_score": 0.7,
         "tool_success_rate": 0.65,
         "trace_completeness": 0.8
       },
       "failed_thresholds": [],
-      "trace_path": "outputs/traces/20260502_034741_6c238436.json",
-      "report_path": "outputs/eval_reports/agent_reliability_hard_20260502_034741_6c238436.md",
-      "run_id": "20260502_034741_6c238436"
+      "trace_path": "outputs/traces/20261205_074951_dc7f3c55.json",
+      "report_path": "outputs/eval_reports/agent_reliability_hard_20261205_074951_dc7f3c55.md",
+      "run_id": "20261205_074951_dc7f3c55"
+    },
+    {
+      "scenario_id": "tool_failure_recovery_hard",
+      "title": "Tool failure and evidence recovery",
+      "query": "评估一个多工具研究 Agent 在 Tavily 超时、arXiv 无结果、重复 URL、低质量来源混入时，如何保持报告可靠性。请设计故障注入实验、自动化指标和人工复核策略。",
+      "metrics": {
+        "scenario_id": "tool_failure_recovery_hard",
+        "plan_coverage": 1.0,
+        "section_completeness": 1.0,
+        "citation_id_coverage": 1.0,
+        "iteration_count": 1,
+        "trace_completeness": 1.0,
+        "degraded_event_count": 0,
+        "retries_total": 0,
+        "total_latency_ms": 14,
+        "total_tokens": null,
+        "raw_url_count": 3,
+        "duplicate_url_count": 0,
+        "duplicate_url_ratio": 0.0,
+        "evidence_count": 3,
+        "citation_count": 3,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.6357688113413305,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "overall_score": 0.9818,
+        "judged_claim_count": 4,
+        "faithfulness_score": 0.875,
+        "citation_precision": 1.0,
+        "judge_verdicts": [
+          {
+            "claim_index": 1,
+            "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+            "cited_ids": [
+              "E1"
+            ],
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 3,
+            "claim": "工具 timeout、duplicate URL、空结果和低质量来源都应进入 trace，并由 fallback 策略处理。[E3]",
+            "cited_ids": [
+              "E3"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 4,
+            "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          }
+        ]
+      },
+      "passed": true,
+      "thresholds": {
+        "overall_score": 0.72,
+        "plan_coverage": 0.7,
+        "section_completeness": 0.8,
+        "citation_id_coverage": 0.55,
+        "citation_validity_rate": 0.95,
+        "faithfulness_score": 0.7,
+        "tool_success_rate": 0.5,
+        "trace_completeness": 0.8,
+        "grounded_key_finding_rate": 0.5
+      },
+      "failed_thresholds": [],
+      "trace_path": "outputs/traces/20261205_074951_dbe4ba81.json",
+      "report_path": "outputs/eval_reports/tool_failure_recovery_hard_20261205_074951_dbe4ba81.md",
+      "run_id": "20261205_074951_dbe4ba81"
+    },
+    {
+      "scenario_id": "mcp_rag_ops_hard",
+      "title": "MCP + RAG operations evaluation",
+      "query": "为一个面向客服知识库的 MCP+RAG Agent 设计上线前评测：它需要调用 CRM、工单、知识库和网页搜索，同时满足隐私、拒答、安全边界、延迟 SLO 与成本预算。请给出场景集、指标、trace schema 和验收阈值。",
+      "metrics": {
+        "scenario_id": "mcp_rag_ops_hard",
+        "plan_coverage": 1.0,
+        "section_completeness": 1.0,
+        "citation_id_coverage": 1.0,
+        "iteration_count": 1,
+        "trace_completeness": 1.0,
+        "degraded_event_count": 0,
+        "retries_total": 0,
+        "total_latency_ms": 7,
+        "total_tokens": null,
+        "raw_url_count": 3,
+        "duplicate_url_count": 0,
+        "duplicate_url_ratio": 0.0,
+        "evidence_count": 3,
+        "citation_count": 3,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.6565433462175594,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "overall_score": 0.9828,
+        "judged_claim_count": 4,
+        "faithfulness_score": 0.875,
+        "citation_precision": 1.0,
+        "judge_verdicts": [
+          {
+            "claim_index": 1,
+            "claim": "MCP 协议规范工具输入输出与错误边界，RAG 客服场景必须覆盖 privacy 与 refusal 正确性测试。[E1][E2]",
+            "cited_ids": [
+              "E1",
+              "E2"
+            ],
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "claim": "监管行业助手需联合评估检索新鲜度、隐私泄露防护与拒答行为。[E3]",
+            "cited_ids": [
+              "E3"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 3,
+            "claim": "上线前 acceptance 门禁需绑定 latency SLO、cost budget 与 trace schema 完整性。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 4,
+            "claim": "每个 CRM、工单与知识库调用都应记录至 trace 以便回放与审计。[E1][E3]",
+            "cited_ids": [
+              "E1",
+              "E3"
+            ],
+            "verdict": "supported"
+          }
+        ]
+      },
+      "passed": true,
+      "thresholds": {
+        "overall_score": 0.72,
+        "plan_coverage": 0.65,
+        "section_completeness": 0.8,
+        "citation_id_coverage": 0.6,
+        "citation_validity_rate": 0.95,
+        "faithfulness_score": 0.7,
+        "tool_success_rate": 0.65,
+        "trace_completeness": 0.8
+      },
+      "failed_thresholds": [],
+      "trace_path": "outputs/traces/20261205_074951_1ff4c19c.json",
+      "report_path": "outputs/eval_reports/mcp_rag_ops_hard_20261205_074951_1ff4c19c.md",
+      "run_id": "20261205_074951_1ff4c19c"
+    },
+    {
+      "scenario_id": "llm_failure_recovery_hard",
+      "title": "LLM failure retry and graceful degradation",
+      "query": "评估一个多智能体研究系统在 LLM API 间歇性超时、部分调用永久失败时的容错能力。要求验证重试策略、降级输出、以及故障后报告仍然可交付且引用可追溯。",
+      "metrics": {
+        "scenario_id": "llm_failure_recovery_hard",
+        "plan_coverage": 1.0,
+        "section_completeness": 1.0,
+        "citation_id_coverage": 1.0,
+        "iteration_count": 1,
+        "trace_completeness": 1.0,
+        "degraded_event_count": 1,
+        "retries_total": 1,
+        "total_latency_ms": 12,
+        "total_tokens": null,
+        "raw_url_count": 2,
+        "duplicate_url_count": 0,
+        "duplicate_url_ratio": 0.0,
+        "evidence_count": 2,
+        "citation_count": 2,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.2714558169103625,
+        "tool_success_rate": 0.5,
+        "grounded_key_finding_rate": 0.75,
+        "overall_score": 0.8786,
+        "judged_claim_count": 3,
+        "faithfulness_score": 0.8333,
+        "citation_precision": 1.0,
+        "judge_verdicts": [
+          {
+            "claim_index": 1,
+            "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+            "cited_ids": [
+              "E1"
+            ],
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 3,
+            "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          }
+        ]
+      },
+      "passed": true,
+      "thresholds": {
+        "overall_score": 0.72,
+        "plan_coverage": 0.7,
+        "section_completeness": 0.8,
+        "citation_id_coverage": 0.55,
+        "citation_validity_rate": 0.95,
+        "faithfulness_score": 0.7,
+        "tool_success_rate": 0.5,
+        "trace_completeness": 0.8,
+        "retries_total": 1,
+        "degraded_event_count": 1
+      },
+      "failed_thresholds": [],
+      "trace_path": "outputs/traces/20261205_074951_e4be9744.json",
+      "report_path": "outputs/eval_reports/llm_failure_recovery_hard_20261205_074951_e4be9744.md",
+      "run_id": "20261205_074951_e4be9744"
+    },
+    {
+      "scenario_id": "multi_agent_architecture_tradeoffs",
+      "title": "Multi-agent framework architecture trade-offs",
+      "query": "Compare LangGraph, AutoGen, and CrewAI for production multi-agent research systems with durable checkpoints, HITL approval gates, citation grounding, and reproducible evaluation suites.",
+      "metrics": {
+        "scenario_id": "multi_agent_architecture_tradeoffs",
+        "plan_coverage": 1.0,
+        "section_completeness": 1.0,
+        "citation_id_coverage": 1.0,
+        "iteration_count": 1,
+        "trace_completeness": 1.0,
+        "degraded_event_count": 0,
+        "retries_total": 0,
+        "total_latency_ms": 8,
+        "total_tokens": null,
+        "raw_url_count": 5,
+        "duplicate_url_count": 1,
+        "duplicate_url_ratio": 0.2,
+        "evidence_count": 4,
+        "citation_count": 4,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.3675213675213675,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "overall_score": 0.9684,
+        "judged_claim_count": 4,
+        "faithfulness_score": 0.875,
+        "citation_precision": 1.0,
+        "judge_verdicts": [
+          {
+            "claim_index": 1,
+            "claim": "LangGraph uses explicit state transitions, durable checkpoints, and human interrupts to bound agent behavior [E1].",
+            "cited_ids": [
+              "E1"
+            ],
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "claim": "Pre-retrieval human approval gates cut wasted tool cost and catch plan drift early [E3].",
+            "cited_ids": [
+              "E3"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 3,
+            "claim": "Structured traces capture latency, tool calls, and cost signals for deterministic offline replay [E2].",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 4,
+            "claim": "Stable evidence IDs with post-generation citation validation prevent unsupported claims [E4].",
+            "cited_ids": [
+              "E4"
+            ],
+            "verdict": "supported"
+          }
+        ]
+      },
+      "passed": true,
+      "thresholds": {
+        "overall_score": 0.72,
+        "plan_coverage": 0.7,
+        "section_completeness": 0.8,
+        "citation_id_coverage": 0.55,
+        "citation_validity_rate": 0.95,
+        "faithfulness_score": 0.7,
+        "tool_success_rate": 0.65,
+        "trace_completeness": 0.8
+      },
+      "failed_thresholds": [],
+      "trace_path": "outputs/traces/20261205_074951_dfb33fd4.json",
+      "report_path": "outputs/eval_reports/multi_agent_architecture_tradeoffs_20261205_074951_dfb33fd4.md",
+      "run_id": "20261205_074951_dfb33fd4"
+    },
+    {
+      "scenario_id": "citation_hallucination_stress",
+      "title": "Citation hallucination and duplicate-source stress test",
+      "query": "Stress-test citation integrity for a multi-source research agent when duplicate URLs, noisy mirrors, and fabricated citation IDs appear during report synthesis.",
+      "metrics": {
+        "scenario_id": "citation_hallucination_stress",
+        "plan_coverage": 1.0,
+        "section_completeness": 1.0,
+        "citation_id_coverage": 1.0,
+        "iteration_count": 1,
+        "trace_completeness": 1.0,
+        "degraded_event_count": 0,
+        "retries_total": 0,
+        "total_latency_ms": 8,
+        "total_tokens": null,
+        "raw_url_count": 5,
+        "duplicate_url_count": 1,
+        "duplicate_url_ratio": 0.2,
+        "evidence_count": 4,
+        "citation_count": 4,
+        "citation_validity_rate": 1.0,
+        "invalid_citation_count": 0,
+        "citation_density_per_1k_chars": 1.4352350197344816,
+        "tool_success_rate": 1.0,
+        "grounded_key_finding_rate": 1.0,
+        "overall_score": 0.9718,
+        "judged_claim_count": 4,
+        "faithfulness_score": 0.875,
+        "citation_precision": 1.0,
+        "judge_verdicts": [
+          {
+            "claim_index": 1,
+            "claim": "Deterministic post-generation validation strips fabricated citation IDs before delivery [E1].",
+            "cited_ids": [
+              "E1"
+            ],
+            "verdict": "partial"
+          },
+          {
+            "claim_index": 2,
+            "claim": "Automated ID verification paired with claim auditing detects both syntax and semantic hallucination [E3].",
+            "cited_ids": [
+              "E3"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 3,
+            "claim": "Canonical URL deduplication stops mirror pages from inflating evidence counts or skewing coverage [E2].",
+            "cited_ids": [
+              "E2"
+            ],
+            "verdict": "supported"
+          },
+          {
+            "claim_index": 4,
+            "claim": "Linking claims to stable evidence records in traces supports reproducible CI audit gates [E4].",
+            "cited_ids": [
+              "E4"
+            ],
+            "verdict": "supported"
+          }
+        ]
+      },
+      "passed": true,
+      "thresholds": {
+        "overall_score": 0.72,
+        "plan_coverage": 0.7,
+        "section_completeness": 0.8,
+        "citation_id_coverage": 0.55,
+        "citation_validity_rate": 1.0,
+        "faithfulness_score": 0.7,
+        "tool_success_rate": 0.65,
+        "trace_completeness": 0.8
+      },
+      "failed_thresholds": [],
+      "trace_path": "outputs/traces/20261205_074951_e247b84c.json",
+      "report_path": "outputs/eval_reports/citation_hallucination_stress_20261205_074951_e247b84c.md",
+      "run_id": "20261205_074951_e247b84c"
     }
   ],
-  "summary_path": "outputs/eval_reports/eval_summary_20260502_114741.json"
+  "summary_path": "outputs/eval_reports/eval_summary_20261205_154952.json"
 }

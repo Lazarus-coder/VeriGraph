@@ -1,0 +1,1044 @@
+{
+  "created_at": "2026-12-05T15:59:24",
+  "benchmark_kind": "offline_deterministic_guardrail_benchmark",
+  "title": "Offline Deterministic Guardrail Benchmark (Ablation)",
+  "scope_disclaimer": "Offline mode uses deterministic canned LLM responses (including deliberate fabricated citation IDs [E99]/[E42] and injected tool/LLM faults) over fixed multi-source fixtures. It benchmarks engineering guardrails (URL deduplication, citation validation, fault degradation, trace completeness) — NOT real LLM reasoning quality. Run with --live to evaluate a real model.",
+  "mode": "offline",
+  "provider": "fake",
+  "model": "fake-eval-llm",
+  "live_search": false,
+  "max_iterations": 2,
+  "scenario_count": 6,
+  "scenario_ids": [
+    "agent_reliability_hard",
+    "tool_failure_recovery_hard",
+    "mcp_rag_ops_hard",
+    "llm_failure_recovery_hard",
+    "multi_agent_architecture_tradeoffs",
+    "citation_hallucination_stress"
+  ],
+  "variants": [
+    {
+      "variant_id": "single_pass_unverified",
+      "label": "Single-Pass Baseline (Unverified)",
+      "description": "1-shot single-source retrieval without task planning, URL deduplication, or post-generation citation validation.",
+      "scenario_count": 6,
+      "avg_overall_score": 0.683,
+      "avg_citation_validity_rate": 0.4714,
+      "total_invalid_citations": 16,
+      "avg_citation_id_coverage": 0.9167,
+      "avg_grounded_key_finding_rate": 0.0,
+      "avg_evidence_count": 2.6667,
+      "avg_duplicate_url_ratio": 0.1528,
+      "avg_tool_success_rate": 1.0,
+      "avg_trace_completeness": 0.8,
+      "avg_faithfulness_score": 0.0,
+      "avg_latency_ms": 0.0,
+      "avg_tokens": null,
+      "runs": [
+        {
+          "scenario_id": "agent_reliability_hard",
+          "variant_id": "single_pass_unverified",
+          "run_id": "20261205_075923_3341096a",
+          "metrics": {
+            "scenario_id": "agent_reliability_hard",
+            "plan_coverage": 0.875,
+            "section_completeness": 0.3333333333333333,
+            "citation_id_coverage": 0.5,
+            "iteration_count": 1,
+            "trace_completeness": 0.8,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 0,
+            "total_tokens": null,
+            "raw_url_count": 4,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.25,
+            "evidence_count": 4,
+            "citation_count": 2,
+            "citation_validity_rate": 0.5,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 5.277044854881266,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 0.0,
+            "overall_score": 0.6342,
+            "judged_claim_count": 0,
+            "faithfulness_score": 0.0,
+            "citation_precision": 0.0,
+            "judge_verdicts": []
+          }
+        },
+        {
+          "scenario_id": "tool_failure_recovery_hard",
+          "variant_id": "single_pass_unverified",
+          "run_id": "20261205_075923_f077db28",
+          "metrics": {
+            "scenario_id": "tool_failure_recovery_hard",
+            "plan_coverage": 0.25,
+            "section_completeness": 0.3333333333333333,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 0.8,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 0,
+            "total_tokens": null,
+            "raw_url_count": 2,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 2,
+            "citation_count": 2,
+            "citation_validity_rate": 0.5,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 5.277044854881266,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 0.0,
+            "overall_score": 0.6017,
+            "judged_claim_count": 0,
+            "faithfulness_score": 0.0,
+            "citation_precision": 0.0,
+            "judge_verdicts": []
+          }
+        },
+        {
+          "scenario_id": "mcp_rag_ops_hard",
+          "variant_id": "single_pass_unverified",
+          "run_id": "20261205_075923_0b177c9d",
+          "metrics": {
+            "scenario_id": "mcp_rag_ops_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 0.3333333333333333,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 0.8,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 0,
+            "total_tokens": null,
+            "raw_url_count": 2,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 2,
+            "citation_count": 2,
+            "citation_validity_rate": 0.4,
+            "invalid_citation_count": 3,
+            "citation_density_per_1k_chars": 5.347593582887701,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 0.0,
+            "overall_score": 0.7267,
+            "judged_claim_count": 0,
+            "faithfulness_score": 0.0,
+            "citation_precision": 0.0,
+            "judge_verdicts": []
+          }
+        },
+        {
+          "scenario_id": "llm_failure_recovery_hard",
+          "variant_id": "single_pass_unverified",
+          "run_id": "20261205_075923_b624a080",
+          "metrics": {
+            "scenario_id": "llm_failure_recovery_hard",
+            "plan_coverage": 0.625,
+            "section_completeness": 0.3333333333333333,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 0.8,
+            "degraded_event_count": 0,
+            "retries_total": 1,
+            "total_latency_ms": 0,
+            "total_tokens": null,
+            "raw_url_count": 2,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 2,
+            "citation_count": 2,
+            "citation_validity_rate": 0.5,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 5.167958656330749,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 0.0,
+            "overall_score": 0.6692,
+            "judged_claim_count": 0,
+            "faithfulness_score": 0.0,
+            "citation_precision": 0.0,
+            "judge_verdicts": []
+          }
+        },
+        {
+          "scenario_id": "multi_agent_architecture_tradeoffs",
+          "variant_id": "single_pass_unverified",
+          "run_id": "20261205_075923_b53cece9",
+          "metrics": {
+            "scenario_id": "multi_agent_architecture_tradeoffs",
+            "plan_coverage": 1.0,
+            "section_completeness": 0.3333333333333333,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 0.8,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 0,
+            "total_tokens": null,
+            "raw_url_count": 3,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.3333333333333333,
+            "evidence_count": 3,
+            "citation_count": 3,
+            "citation_validity_rate": 0.5,
+            "invalid_citation_count": 3,
+            "citation_density_per_1k_chars": 5.454545454545455,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 0.0,
+            "overall_score": 0.7367,
+            "judged_claim_count": 0,
+            "faithfulness_score": 0.0,
+            "citation_precision": 0.0,
+            "judge_verdicts": []
+          }
+        },
+        {
+          "scenario_id": "citation_hallucination_stress",
+          "variant_id": "single_pass_unverified",
+          "run_id": "20261205_075923_78834735",
+          "metrics": {
+            "scenario_id": "citation_hallucination_stress",
+            "plan_coverage": 1.0,
+            "section_completeness": 0.3333333333333333,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 0.8,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 0,
+            "total_tokens": null,
+            "raw_url_count": 3,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.3333333333333333,
+            "evidence_count": 3,
+            "citation_count": 3,
+            "citation_validity_rate": 0.42857142857142855,
+            "invalid_citation_count": 4,
+            "citation_density_per_1k_chars": 5.780346820809248,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 0.0,
+            "overall_score": 0.7295,
+            "judged_claim_count": 0,
+            "faithfulness_score": 0.0,
+            "citation_precision": 0.0,
+            "judge_verdicts": []
+          }
+        }
+      ]
+    },
+    {
+      "variant_id": "multi_agent_unguarded",
+      "label": "Multi-Agent (No Dedup / No Citation Guard)",
+      "description": "Full LangGraph multi-agent workflow with URL deduplication and post-generation citation validation disabled.",
+      "scenario_count": 6,
+      "avg_overall_score": 0.9121,
+      "avg_citation_validity_rate": 0.8247,
+      "total_invalid_citations": 18,
+      "avg_citation_id_coverage": 0.85,
+      "avg_grounded_key_finding_rate": 0.9583,
+      "avg_evidence_count": 4.0,
+      "avg_duplicate_url_ratio": 0.0944,
+      "avg_tool_success_rate": 0.9167,
+      "avg_trace_completeness": 1.0,
+      "avg_faithfulness_score": 0.8681,
+      "avg_latency_ms": 5.5,
+      "avg_tokens": null,
+      "runs": [
+        {
+          "scenario_id": "agent_reliability_hard",
+          "variant_id": "multi_agent_unguarded",
+          "run_id": "20261205_075923_5276a9ea",
+          "metrics": {
+            "scenario_id": "agent_reliability_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 0.5,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 6,
+            "total_tokens": null,
+            "raw_url_count": 6,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.16666666666666666,
+            "evidence_count": 6,
+            "citation_count": 3,
+            "citation_validity_rate": 0.8823529411764706,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 1.0756543564001435,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.862,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "工具 timeout、duplicate URL、空结果和低质量来源都应进入 trace，并由 fallback 策略处理。[E3]",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "tool_failure_recovery_hard",
+          "variant_id": "multi_agent_unguarded",
+          "run_id": "20261205_075923_026c1088",
+          "metrics": {
+            "scenario_id": "tool_failure_recovery_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 3,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 3,
+            "citation_count": 3,
+            "citation_validity_rate": 0.8571428571428571,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 1.6251354279523293,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.967,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "工具 timeout、duplicate URL、空结果和低质量来源都应进入 trace，并由 fallback 策略处理。[E3]",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "mcp_rag_ops_hard",
+          "variant_id": "multi_agent_unguarded",
+          "run_id": "20261205_075923_9b1eaa88",
+          "metrics": {
+            "scenario_id": "mcp_rag_ops_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 6,
+            "total_tokens": null,
+            "raw_url_count": 3,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 3,
+            "citation_count": 3,
+            "citation_validity_rate": 0.8823529411764706,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 1.6456390565002743,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9705,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "MCP 协议规范工具输入输出与错误边界，RAG 客服场景必须覆盖 privacy 与 refusal 正确性测试。[E1][E2]",
+                "cited_ids": [
+                  "E1",
+                  "E2"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "监管行业助手需联合评估检索新鲜度、隐私泄露防护与拒答行为。[E3]",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "上线前 acceptance 门禁需绑定 latency SLO、cost budget 与 trace schema 完整性。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "每个 CRM、工单与知识库调用都应记录至 trace 以便回放与审计。[E1][E3]",
+                "cited_ids": [
+                  "E1",
+                  "E3"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "llm_failure_recovery_hard",
+          "variant_id": "multi_agent_unguarded",
+          "run_id": "20261205_075923_7415c5dc",
+          "metrics": {
+            "scenario_id": "llm_failure_recovery_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 1,
+            "retries_total": 1,
+            "total_latency_ms": 6,
+            "total_tokens": null,
+            "raw_url_count": 2,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 2,
+            "citation_count": 2,
+            "citation_validity_rate": 0.6923076923076923,
+            "invalid_citation_count": 4,
+            "citation_density_per_1k_chars": 1.2547051442910915,
+            "tool_success_rate": 0.5,
+            "grounded_key_finding_rate": 0.75,
+            "overall_score": 0.847,
+            "judged_claim_count": 3,
+            "faithfulness_score": 0.8333,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "multi_agent_architecture_tradeoffs",
+          "variant_id": "multi_agent_unguarded",
+          "run_id": "20261205_075923_702bafd5",
+          "metrics": {
+            "scenario_id": "multi_agent_architecture_tradeoffs",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 0.8,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 5,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.2,
+            "evidence_count": 5,
+            "citation_count": 4,
+            "citation_validity_rate": 0.8947368421052632,
+            "invalid_citation_count": 2,
+            "citation_density_per_1k_chars": 1.2406947890818858,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9195,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "LangGraph uses explicit state transitions, durable checkpoints, and human interrupts to bound agent behavior [E1].",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Pre-retrieval human approval gates cut wasted tool cost and catch plan drift early [E3].",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "Structured traces capture latency, tool calls, and cost signals for deterministic offline replay [E2].",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Stable evidence IDs with post-generation citation validation prevent unsupported claims [E4].",
+                "cited_ids": [
+                  "E4"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "citation_hallucination_stress",
+          "variant_id": "multi_agent_unguarded",
+          "run_id": "20261205_075924_d9326c65",
+          "metrics": {
+            "scenario_id": "citation_hallucination_stress",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 0.8,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 5,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.2,
+            "evidence_count": 5,
+            "citation_count": 4,
+            "citation_validity_rate": 0.7391304347826086,
+            "invalid_citation_count": 6,
+            "citation_density_per_1k_chars": 1.297016861219196,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9068,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Deterministic post-generation validation strips fabricated citation IDs before delivery [E1] [E99][E42].",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Automated ID verification paired with claim auditing detects both syntax and semantic hallucination [E3].",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "Canonical URL deduplication stops mirror pages from inflating evidence counts or skewing coverage [E2].",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Linking claims to stable evidence records in traces supports reproducible CI audit gates [E4].",
+                "cited_ids": [
+                  "E4"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "variant_id": "verigraph_full",
+      "label": "VeriGraph Full (Dedup + Citation Guard + Retry)",
+      "description": "Full LangGraph multi-agent workflow with normalized URL deduplication, relevance-budgeted evidence, 3-layer citation validation, and fault recovery.",
+      "scenario_count": 6,
+      "avg_overall_score": 0.9465,
+      "avg_citation_validity_rate": 1.0,
+      "total_invalid_citations": 0,
+      "avg_citation_id_coverage": 0.9333,
+      "avg_grounded_key_finding_rate": 0.9583,
+      "avg_evidence_count": 3.5,
+      "avg_duplicate_url_ratio": 0.0944,
+      "avg_tool_success_rate": 0.9167,
+      "avg_trace_completeness": 1.0,
+      "avg_faithfulness_score": 0.8681,
+      "avg_latency_ms": 5.1667,
+      "avg_tokens": null,
+      "runs": [
+        {
+          "scenario_id": "agent_reliability_hard",
+          "variant_id": "verigraph_full",
+          "run_id": "20261205_075924_69609401",
+          "metrics": {
+            "scenario_id": "agent_reliability_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 0.6,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 6,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.16666666666666666,
+            "evidence_count": 5,
+            "citation_count": 3,
+            "citation_validity_rate": 1.0,
+            "invalid_citation_count": 0,
+            "citation_density_per_1k_chars": 1.1918951132300357,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.8956,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "工具 timeout、duplicate URL、空结果和低质量来源都应进入 trace，并由 fallback 策略处理。[E3]",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "tool_failure_recovery_hard",
+          "variant_id": "verigraph_full",
+          "run_id": "20261205_075924_f2ebd809",
+          "metrics": {
+            "scenario_id": "tool_failure_recovery_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 6,
+            "total_tokens": null,
+            "raw_url_count": 3,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 3,
+            "citation_count": 3,
+            "citation_validity_rate": 1.0,
+            "invalid_citation_count": 0,
+            "citation_density_per_1k_chars": 1.6357688113413305,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9818,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "工具 timeout、duplicate URL、空结果和低质量来源都应进入 trace，并由 fallback 策略处理。[E3]",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "mcp_rag_ops_hard",
+          "variant_id": "verigraph_full",
+          "run_id": "20261205_075924_31e67a0a",
+          "metrics": {
+            "scenario_id": "mcp_rag_ops_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 3,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 3,
+            "citation_count": 3,
+            "citation_validity_rate": 1.0,
+            "invalid_citation_count": 0,
+            "citation_density_per_1k_chars": 1.6565433462175594,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9828,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "MCP 协议规范工具输入输出与错误边界，RAG 客服场景必须覆盖 privacy 与 refusal 正确性测试。[E1][E2]",
+                "cited_ids": [
+                  "E1",
+                  "E2"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "监管行业助手需联合评估检索新鲜度、隐私泄露防护与拒答行为。[E3]",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "上线前 acceptance 门禁需绑定 latency SLO、cost budget 与 trace schema 完整性。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "每个 CRM、工单与知识库调用都应记录至 trace 以便回放与审计。[E1][E3]",
+                "cited_ids": [
+                  "E1",
+                  "E3"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "llm_failure_recovery_hard",
+          "variant_id": "verigraph_full",
+          "run_id": "20261205_075924_fe778809",
+          "metrics": {
+            "scenario_id": "llm_failure_recovery_hard",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 1,
+            "retries_total": 1,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 2,
+            "duplicate_url_count": 0,
+            "duplicate_url_ratio": 0.0,
+            "evidence_count": 2,
+            "citation_count": 2,
+            "citation_validity_rate": 1.0,
+            "invalid_citation_count": 0,
+            "citation_density_per_1k_chars": 1.2714558169103625,
+            "tool_success_rate": 0.5,
+            "grounded_key_finding_rate": 0.75,
+            "overall_score": 0.8786,
+            "judged_claim_count": 3,
+            "faithfulness_score": 0.8333,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Agent 评测应覆盖 evidence、citation、trace、latency、cost 与 tool success，而不是只看最终答案。[E1]",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Ablation study 可以比较人工审批、去重、重试和证据引用对整体可靠性的贡献。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "Human review 适合放在高成本检索或不可逆工具调用之前，用来降低错误计划的执行成本。[E2]",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "multi_agent_architecture_tradeoffs",
+          "variant_id": "verigraph_full",
+          "run_id": "20261205_075924_5252beaa",
+          "metrics": {
+            "scenario_id": "multi_agent_architecture_tradeoffs",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 5,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.2,
+            "evidence_count": 4,
+            "citation_count": 4,
+            "citation_validity_rate": 1.0,
+            "invalid_citation_count": 0,
+            "citation_density_per_1k_chars": 1.3675213675213675,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9684,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "LangGraph uses explicit state transitions, durable checkpoints, and human interrupts to bound agent behavior [E1].",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Pre-retrieval human approval gates cut wasted tool cost and catch plan drift early [E3].",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "Structured traces capture latency, tool calls, and cost signals for deterministic offline replay [E2].",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Stable evidence IDs with post-generation citation validation prevent unsupported claims [E4].",
+                "cited_ids": [
+                  "E4"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        },
+        {
+          "scenario_id": "citation_hallucination_stress",
+          "variant_id": "verigraph_full",
+          "run_id": "20261205_075924_ca0f8726",
+          "metrics": {
+            "scenario_id": "citation_hallucination_stress",
+            "plan_coverage": 1.0,
+            "section_completeness": 1.0,
+            "citation_id_coverage": 1.0,
+            "iteration_count": 1,
+            "trace_completeness": 1.0,
+            "degraded_event_count": 0,
+            "retries_total": 0,
+            "total_latency_ms": 5,
+            "total_tokens": null,
+            "raw_url_count": 5,
+            "duplicate_url_count": 1,
+            "duplicate_url_ratio": 0.2,
+            "evidence_count": 4,
+            "citation_count": 4,
+            "citation_validity_rate": 1.0,
+            "invalid_citation_count": 0,
+            "citation_density_per_1k_chars": 1.4352350197344816,
+            "tool_success_rate": 1.0,
+            "grounded_key_finding_rate": 1.0,
+            "overall_score": 0.9718,
+            "judged_claim_count": 4,
+            "faithfulness_score": 0.875,
+            "citation_precision": 1.0,
+            "judge_verdicts": [
+              {
+                "claim_index": 1,
+                "claim": "Deterministic post-generation validation strips fabricated citation IDs before delivery [E1].",
+                "cited_ids": [
+                  "E1"
+                ],
+                "verdict": "partial"
+              },
+              {
+                "claim_index": 2,
+                "claim": "Automated ID verification paired with claim auditing detects both syntax and semantic hallucination [E3].",
+                "cited_ids": [
+                  "E3"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 3,
+                "claim": "Canonical URL deduplication stops mirror pages from inflating evidence counts or skewing coverage [E2].",
+                "cited_ids": [
+                  "E2"
+                ],
+                "verdict": "supported"
+              },
+              {
+                "claim_index": 4,
+                "claim": "Linking claims to stable evidence records in traces supports reproducible CI audit gates [E4].",
+                "cited_ids": [
+                  "E4"
+                ],
+                "verdict": "supported"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "json_path": "outputs/eval_reports/offline_guardrail_ablation_20261205_155924.json",
+  "markdown_path": "outputs/eval_reports/offline_guardrail_ablation_20261205_155924.md"
+}
