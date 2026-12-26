@@ -111,3 +111,17 @@ def test_stream_interactive_allows_reject_modify_then_approve():
     assert final_state["research_plan"]["research_goal"] == "Peking University history only"
     assert final_state["iteration_count"] == 1
     assert final_state["final_report"]
+
+
+def test_visualize_draws_mermaid_without_running_agents(tmp_path):
+    llm = QueueLLM([])
+    workflow = ResearchWorkflow(Coordinator(llm), Planner(llm), Researcher(llm), Rapporteur(llm))
+
+    mermaid = workflow.visualize()
+    assert "-->" in mermaid
+    for node in ("coordinator", "planner", "human_review", "researcher", "rapporteur"):
+        assert node in mermaid
+
+    output = tmp_path / "workflow.mmd"
+    assert workflow.visualize(str(output)) == str(output)
+    assert output.read_text() == mermaid

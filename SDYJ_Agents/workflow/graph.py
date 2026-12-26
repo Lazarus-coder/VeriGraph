@@ -9,6 +9,7 @@ from typing import Optional
 from langgraph.graph import StateGraph, END, START
 from langgraph.checkpoint.memory import MemorySaver
 from .nodes import WorkflowNodes
+from .state import ResearchState
 from ..agents.coordinator import Coordinator
 from ..agents.planner import Planner
 from ..agents.researcher import Researcher
@@ -70,12 +71,11 @@ def create_research_graph(
     Returns:
         Compiled LangGraph workflow
     """
-    # Create workflow nodes
     nodes = WorkflowNodes(coordinator, planner, researcher, rapporteur)
+    return _compile_research_graph(StateGraph(dict), nodes, checkpointer)
 
-    # Initialize state graph
-    workflow = StateGraph(dict)  # Use dict instead of TypedDict for compatibility
 
+def _compile_research_graph(workflow: StateGraph, nodes: WorkflowNodes, checkpointer=None):
     # Add nodes to the graph
     workflow.add_node("coordinator", nodes.coordinator_node)
     workflow.add_node("planner", nodes.planner_node)
@@ -484,7 +484,11 @@ class ResearchWorkflow:
             Path to the visualization file or visualization string
         """
         try:
-            mermaid = self.graph.get_graph().draw_mermaid()
+            # Drawing explores both branches at once, which would write twice
+            # to the runtime graph's single __root__ channel.
+            nodes = WorkflowNodes(self.coordinator, self.planner, self.researcher, self.rapporteur)
+            diagram = _compile_research_graph(StateGraph(ResearchState), nodes)
+            mermaid = diagram.get_graph().draw_mermaid()
 
             if output_path:
                 with open(output_path, 'w') as f:
